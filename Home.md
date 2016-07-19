@@ -9,6 +9,6 @@ The three following tutorials provide a general introduction for building ATIS a
 3. [[Create an ATIS viewer|3. Create an ATIS viewer]]
 
 For specific user guides and documentation, refer to the libraries' wikis:
--  [Sepia's wiki](https://github.com/aMarcireau/sepia/wiki)
--  [Tarsier's wiki](https://github.com/aMarcireau/tarsier/wiki)
--  [Chameleon's wiki](https://github.com/aMarcireau/chameleon/wiki)
+-  [Sepia's wiki](https://github.com/neuromorphic-paris/sepia/wiki)
+-  [Tarsier's wiki](https://github.com/neuromorphic-paris/tarsier/wiki)
+-  [Chameleon's wiki](https://github.com/neuromorphic-paris/chameleon/wiki)
