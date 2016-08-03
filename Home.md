@@ -12,3 +12,6 @@ For specific user guides and documentation, refer to the libraries' wikis:
 -  [Sepia's wiki](https://github.com/neuromorphic-paris/sepia/wiki)
 -  [Tarsier's wiki](https://github.com/neuromorphic-paris/tarsier/wiki)
 -  [Chameleon's wiki](https://github.com/neuromorphic-paris/chameleon/wiki)
+
+The following pages describe example projects which focus on specific applications:
+- [[Example - Blob tracker]]
