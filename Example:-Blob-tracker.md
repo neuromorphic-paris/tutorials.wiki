@@ -81,7 +81,9 @@ Item {
 }
 ```
 
-We want to mask isolated events to prevent noise from disturbing the gaussian trackers. The Tarsier library provides the `tarsier::MaskIsolated` handler to do so. Moreover, we want to duplicate each event to use them to trigger both the change detection display and the blob tracker. A lambda function could be used to trigger both the handlers. It is also possible to use the `tarsier::Replicate` handler, which can trigger any number of handlers whenever it is sent an event. We use twelve initial trackers and decent parameters. These settings need to be adapted to each task.
+We want to mask isolated events to prevent noise from disturbing the gaussian trackers. The Tarsier library provides the `tarsier::MaskIsolated` handler to do so. Moreover, we want to duplicate each event to use them to trigger both the change detection display and the blob tracker. A lambda function could be used to trigger both the handlers. It is also possible to use the `tarsier::Replicate` handler, which can trigger any number of handlers whenever it is sent an event. 
+
+To track the blobs, we use the `tarsier::TrackBlobs` handler. We use twelve initial trackers and decent parameters. These settings need to be adapted to each task. The blob tracker expects seven callback: three callbacks (*promote* - *update* - *demote*) for both the visible and hidden layers, and one common *delete* callback.
 
 The `main.cpp` file now contains:
 
