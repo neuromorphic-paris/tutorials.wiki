@@ -81,3 +81,121 @@ Item {
 }
 ```
 
+We want to mask isolated events to prevent noise from disturbing the gaussian trackers. The Tarsier library provides the `tarsier::MaskIsolated` handler to do so. Moreover, we want to duplicate each event to use them to trigger both the change detection display and the blob tracker. A lambda function could be used to trigger both the handlers. It is also possible to use the `tarsier::Replicate` handler, which can trigger any number of handlers whenever it is sent an event. We use twelve initial trackers and decent parameters. These settings need to be adapted to each task.
+
+The `main.cpp` file now contains:
+
+```cpp
+#include <opalKellyAtisSepia.hpp>
+#include <tarsier/maskIsolated.hpp>
+#include <tarsier/replicate.hpp>
+#include <tarsier/trackBlobs.hpp>
+#include <chameleon/backgroundCleaner.hpp>
+#include <chameleon/changeDetectionDisplay.hpp>
+#include <chameleon/blobDisplay.hpp>
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
+
+int main(int argc, char *argv[]) {
+    QGuiApplication app(argc, argv);
+
+    qmlRegisterType<chameleon::BackgroundCleaner>("BackgroundCleaner", 1, 0, "BackgroundCleaner");
+    qmlRegisterType<chameleon::ChangeDetectionDisplay>("ChangeDetectionDisplay", 1, 0, "ChangeDetectionDisplay");
+    qmlRegisterType<chameleon::BlobDisplay>("BlobDisplay", 1, 0, "BlobDisplay");
+
+    QQuickView view;
+    view.setResizeMode(QQuickView::SizeRootObjectToView);
+    view.setSource(QUrl("qrc:/main.qml"));
+    view.show();
+
+    auto changeDetectionDisplay = view.rootObject()->findChild<chameleon::ChangeDetectionDisplay*>("changeDetectionDisplay");
+    auto blobDisplay = view.rootObject()->findChild<chameleon::BlobDisplay*>("blobDisplay");
+    auto hiddenBlobDisplay = view.rootObject()->findChild<chameleon::BlobDisplay*>("hiddenBlobDisplay");
+
+    auto camera = opalKellyAtisSepia::make_camera(
+        sepia::make_split(
+            tarsier::make_maskIsolated<sepia::ChangeDetection>(
+                opalKellyAtisSepia::Camera::width(),
+                opalKellyAtisSepia::Camera::height(),
+                10000,
+                tarsier::make_replicate<sepia::ChangeDetection>(
+                    tarsier::make_trackBlobs<sepia::ChangeDetection>(
+                        {
+                            tarsier::Blob{38 * 1, 40 * 1, 250, 0, 250},
+                            tarsier::Blob{38 * 3, 40 * 1, 250, 0, 250},
+                            tarsier::Blob{38 * 5, 40 * 1, 250, 0, 250},
+                            tarsier::Blob{38 * 7, 40 * 1, 250, 0, 250},
+                            tarsier::Blob{38 * 1, 40 * 3, 250, 0, 250},
+                            tarsier::Blob{38 * 3, 40 * 3, 250, 0, 250},
+                            tarsier::Blob{38 * 5, 40 * 3, 250, 0, 250},
+                            tarsier::Blob{38 * 7, 40 * 3, 250, 0, 250},
+                            tarsier::Blob{38 * 1, 40 * 5, 250, 0, 250},
+                            tarsier::Blob{38 * 3, 40 * 5, 250, 0, 250},
+                            tarsier::Blob{38 * 5, 40 * 5, 250, 0, 250},
+                            tarsier::Blob{38 * 7, 40 * 5, 250, 0, 250},
+                        },
+                            0, // initialTimestamp
+                          1e5, // activityDecay
+                            0, // minimumProbability
+                            1, // promotionActivity
+                          0.1, // deletionActivity
+                         0.99, // meanInertia
+                         0.99, // covarianceInertia
+                            1, // repulsionStrength
+                           20, // repulsionLength
+                         0.05, // attractionStrength
+                          100, // attractionResetDistance
+                        10000, // pairwiseCalculationsToSkip
+                        [blobDisplay](std::size_t id, const tarsier::Blob& blob) {
+                            blobDisplay->promoteBlob(id, blob);
+                        },
+                        [blobDisplay](std::size_t id, const tarsier::Blob& blob) {
+                            blobDisplay->updateBlob(id, blob);
+                        },
+                        [blobDisplay](std::size_t id, const tarsier::Blob& blob) {
+                            blobDisplay->demoteBlob(id, blob);
+                        },
+                        [hiddenBlobDisplay](std::size_t id, const tarsier::Blob& blob) {
+                            hiddenBlobDisplay->promoteBlob(id, blob);
+                        },
+                        [hiddenBlobDisplay](std::size_t id, const tarsier::Blob& blob) {
+                            hiddenBlobDisplay->updateBlob(id, blob);
+                        },
+                        [hiddenBlobDisplay](std::size_t id, const tarsier::Blob& blob) {
+                            hiddenBlobDisplay->demoteBlob(id, blob);
+                        },
+                        [blobDisplay, hiddenBlobDisplay](std::size_t id, const tarsier::Blob& blob) {
+                            blobDisplay->deleteBlob(id, blob);
+                            hiddenBlobDisplay->deleteBlob(id, blob);
+                        }
+                    ),
+                    [changeDetectionDisplay](sepia::ChangeDetection changeDetection) -> void {
+                        changeDetectionDisplay->push(changeDetection);
+                    }
+                )
+            ),
+            [](sepia::ThresholdCrossing) -> void {}
+        ),
+        [](std::exception_ptr) {}
+    );
+
+    return app.exec();
+}
+```
+
+Before compiling, the `blobTracker.pro` file must be edited to contain:
+
+```qmake
+TEMPLATE = app
+
+QT += qml quick
+CONFIG += c++11
+
+HEADERS += /usr/local/include/chameleon/backgroundCleaner.hpp \
+           /usr/local/include/chameleon/changeDetectionDisplay.hpp \
+           /usr/local/include/chameleon/blobDisplay.hpp
+SOURCES += main.cpp
+INCLUDEPATH += /usr/local/include
+LIBS += -L/usr/local/lib -lopalkellyfrontpanel
+RESOURCES += qml.qrc
+```
