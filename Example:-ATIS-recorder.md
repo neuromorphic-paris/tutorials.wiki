@@ -1,1 +1,1 @@
-The ATIS recorder example 
+The ATIS recorder example implements an ATIS file reader which saves frames of the displayed video. The recorder also logs the black and white discards used for tone-mapping associated with each frame. 
