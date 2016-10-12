@@ -22,7 +22,7 @@ LIBS += -L/usr/local/lib -lopalkellyfrontpanel
 RESOURCES += qml.qrc
 ```
 
-This header must be included in the *main.cpp* file. As other Chameleon components, it must be registered to qml. Since we want to read events from a file instead of a camera, replace `make_camera` with `make_logObservable`.
+This header must be included in the *main.cpp* file. As other Chameleon components, it must be registered to qml. Since we want to read events from a file instead of a camera, replace `opalKellyAtisSepia::make_camera` with `opalKellyAtisSepia::make_logObservable`.
 
 The `main.cpp` file now contains:
 
