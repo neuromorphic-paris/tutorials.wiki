@@ -179,5 +179,6 @@ Item {
         }
     }
 }
+```
 
 Do not forget to change `'/path/to/the/recorded/frames/directory'` to the actual path of the directory where you want to store the png images.
