@@ -91,12 +91,12 @@ The recorder component is configured from the *main.qml*. It has the following s
 ```qml
 
     Recorder {
-        interval: 40000                                     // interval defines the elapsed time between two frames in microseconds
-        initialTimestamp: 0                                 // initial timestamp used as time reference for timestamps
+        interval: 40000 // interval defines the elapsed time between two frames in microseconds
+        initialTimestamp: 0 // initial timestamp used as time reference for timestamps
         directory: "/path/to/the/recorded/frames/directory" // directory points to the directory where frames will be saved
-        onRendered:                                         // onRendered is called just before a frame is generated
-                                                            // It exposes the parameters shotIndex and timestamp
-                                                            // The event handling thread will be blocked until acknowledgeRender() is called on Recorder.
+        onRendered: {} // onRendered is called just before a frame is generated
+                       // It exposes the parameters shotIndex and timestamp
+                       // The event handling thread will be blocked until acknowledgeRender() is called on Recorder.
 ```
 
 
