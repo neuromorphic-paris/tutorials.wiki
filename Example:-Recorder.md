@@ -86,7 +86,7 @@ int main(int argc, char *argv[]) {
 
 Do not forget to change `"/path/to/input.oka"` to the actual path of the file you want to convert to frames.
 
-The recorder component is configured from the *main.qml*. 
+The recorder component is configured from the *main.qml*. It has the following special properties (in addition to :
 
 
 Often, you'll want to log data related to other display components whenever a frame is generated. Here, we want to log the discards used by the logarithmic display.  
