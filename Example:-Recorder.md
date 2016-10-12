@@ -86,7 +86,23 @@ int main(int argc, char *argv[]) {
 
 Do not forget to change `"/path/to/input.oka"` to the actual path of the file you want to convert to frames.
 
-The recorder component is configured from the *main.qml*. It has the following special properties (in addition to :
+The recorder component is configured from the *main.qml*. It has the following special properties (in addition to regular Qt objects' properties):
+
+```qml
+
+    Recorder {
+        interval: 40000
+        initialTimestamp: 0
+        anchors.fill: parent
+        directory: "/path/to/the/recorded/frames/directory"
+        onRendered: {
+            var discards = logarithmicDisplay.discards;
+            console.log('Shot index:', shotIndex, ', timestamp:', timestamp, ', black discard:', discards.x, ', white discard:', discards.y);
+            recorder.acknowledgeRender();
+        }
+    }
+
+```
 
 
 Often, you'll want to log data related to other display components whenever a frame is generated. Here, we want to log the discards used by the logarithmic display.  
