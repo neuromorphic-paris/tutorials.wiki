@@ -15,4 +15,4 @@ For specific user guides and documentation, refer to the libraries' wikis:
 
 The following pages describe example projects which focus on specific applications:
 - [[Example: Blob tracker]]
-- [[Example: ATIS recorder]]
+- [[Example: Recorder]]
