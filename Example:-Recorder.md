@@ -88,15 +88,14 @@ Do not forget to change `"/path/to/input.oka"` to the actual path of the file yo
 The recorder component is configured from the *main.qml*. It has the following special properties (in addition to regular Qt objects' properties):
 
 ```qml
-
-    Recorder {
-        interval: 40000 // interval defines the elapsed time between two frames in microseconds
-        initialTimestamp: 0 // initial timestamp used as time reference for timestamps
-        directory: "/path/to/the/recorded/frames/directory" // directory points to the directory where frames will be saved
-        onRendered: {} // onRendered is called just before a frame is generated
-                       // It exposes the parameters shotIndex and timestamp
-                       // The event handling thread will be blocked until acknowledgeRender() is called on Recorder.
-    }
+Recorder {
+    interval: 40000 // interval defines the elapsed time between two frames in microseconds
+    initialTimestamp: 0 // initial timestamp used as time reference for timestamps
+    directory: "/path/to/the/recorded/frames/directory" // directory points to the directory where frames will be saved
+    onRendered: {} // onRendered is called just before a frame is generated
+                   // It exposes the parameters shotIndex and timestamp
+                   // The event handling thread will be blocked until acknowledgeRender() is called on Recorder.
+}
 ```
 
 `onRendered` gives you the opportunity to log data related to other display components whenever a frame is generated. The function is mandatory and must call `acknowledgeRender()` even if you do not want to do anything but generating frames. Unlike Chameleon displays, which properties must be set only once, `interval`, `initialTimestamp` and `directory` can be changed whenever you want. Setting `directory` to an empty string disabled rendering.
