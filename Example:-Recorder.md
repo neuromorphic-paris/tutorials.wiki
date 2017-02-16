@@ -96,6 +96,7 @@ The recorder component is configured from the *main.qml*. It has the following s
         onRendered: {} // onRendered is called just before a frame is generated
                        // It exposes the parameters shotIndex and timestamp
                        // The event handling thread will be blocked until acknowledgeRender() is called on Recorder.
+    }
 ```
 
 `onRendered` gives you the opportunity to log data related to other display components whenever a frame is generated. The function is mandatory and must call `acknowledgeRender()` even if you do not want to do anything but generating frames. Unlike Chameleon displays, which properties must be set only once, `interval`, `initialTimestamp` and `directory` can be changed whenever you want. Setting `directory` to an empty string disabled rendering.
