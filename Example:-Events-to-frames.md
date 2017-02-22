@@ -1,6 +1,6 @@
 The events-to-frames example implements an ATIS file reader which saves screenshots of the screen as png images. The recorder also logs the black and white discards (used for tone-mapping) associated with each frame.
 
-It focuses on the [FrameGenerator](https://github.com/neuromorphic-paris/chameleon/wiki/frame) from the Chameleon library, and uses the [Opal Kelly ATIS log obseravble](https://github.com/neuromorphic-paris/sepia/wiki/opalKellyAtisSepia::SpecialisedLogObservable) from the Sepia library.
+It focuses on the [FrameGenerator](https://github.com/neuromorphic-paris/chameleon/wiki/FrameGenerator) from the Chameleon library, and uses the [Event Stream observable](https://github.com/neuromorphic-paris/sepia/wiki/opalKellyAtisSepia::EventStreamObservable) from the Sepia library.
 
 This tutorial assumes that you recorded a scene as an Opal Kelly ATIS file. See the [Tarsier tutorial](https://github.com/neuromorphic-paris/sepia/wiki/Record-and-play-an-event-stream) on that topic for details.
 
