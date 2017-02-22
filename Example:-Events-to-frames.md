@@ -2,7 +2,7 @@ The events-to-frames example implements an ATIS file reader which saves screensh
 
 It focuses on the [FrameGenerator](https://github.com/neuromorphic-paris/chameleon/wiki/FrameGenerator) from the Chameleon library, and uses the [Event Stream observable](https://github.com/neuromorphic-paris/sepia/wiki/sepia%3A%3AEventStreamObservable) from the Sepia library.
 
-Let's start from the ATIS viewer files. Add the file `/usr/local/include/chameleon/frameGenerator.hpp` to the project's *.pro* file, which contains:
+Let's start from the [ATIS viewer files|3.-Create-an-ATIS-viewer]. Add the file `/usr/local/include/chameleon/frameGenerator.hpp` to the project's *.pro* file, which contains:
 
 ```qmake
 TEMPLATE = app
