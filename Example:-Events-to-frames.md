@@ -1,4 +1,4 @@
-The events-to-frames example implements an EventStream file reader which saves screenshots of the screen as png images. The recorder also logs the black and white discards (used for tone-mapping) associated with each frame.
+The events-to-frames example implements an EventStream file reader which saves screenshots of the screen as png images. This app also logs the black and white discards (used for tone-mapping) associated with each frame.
 
 It focuses on the [FrameGenerator](https://github.com/neuromorphic-paris/chameleon/wiki/FrameGenerator) from the Chameleon library, and uses the [Event Stream observable](https://github.com/neuromorphic-paris/sepia/wiki/sepia%3A%3AEventStreamObservable) from the Sepia library.
 
@@ -108,7 +108,7 @@ Item {
         }
     }
 
-    Recorder {
+    FrameGenerator {
         objectName: "frameGenerator"
         id: frameGenerator
         width: item.width
@@ -150,7 +150,7 @@ Item {
 }
 ```
 
-The `FrameGenerator` component is triggered by its function `saveFrameTo`. Therefore, we need to retrieve the recorder component in the *main.cpp* file. When `saveFrameTo` is called, the frame generator makes sure that every event that happened before the call is actually displayed. Here, we want to save a frame every 20000 microseconds (50 fps).
+The `FrameGenerator` component is triggered by its function `saveFrameTo`. Therefore, we need to retrieve it in the *main.cpp* file. When `saveFrameTo` is called, the frame generator makes sure that every event that happened before the call is actually displayed. Here, we want to save a frame every 20000 microseconds (50 fps).
 
 The `main.cpp` file now contains:
 
@@ -160,7 +160,7 @@ The `main.cpp` file now contains:
 #include <chameleon/backgroundCleaner.hpp>
 #include <chameleon/changeDetectionDisplay.hpp>
 #include <chameleon/logarithmicDisplay.hpp>
-#include <chameleon/recorder.hpp>
+#include <chameleon/frameGenerator.hpp>
 #include <QGuiApplication>
 #include <QtQuick/QQuickView>
 
@@ -177,7 +177,7 @@ int main(int argc, char *argv[]) {
     qmlRegisterType<chameleon::BackgroundCleaner>("BackgroundCleaner", 1, 0, "BackgroundCleaner");
     qmlRegisterType<chameleon::ChangeDetectionDisplay>("ChangeDetectionDisplay", 1, 0, "ChangeDetectionDisplay");
     qmlRegisterType<chameleon::LogarithmicDisplay>("LogarithmicDisplay", 1, 0, "LogarithmicDisplay");
-    qmlRegisterType<chameleon::Recorder>("Recorder", 1, 0, "Recorder");
+    qmlRegisterType<chameleon::FrameGenerator>("FrameGenerator", 1, 0, "FrameGenerator");
 
     QQuickView view;
     view.setResizeMode(QQuickView::SizeRootObjectToView);
@@ -186,7 +186,7 @@ int main(int argc, char *argv[]) {
 
     auto changeDetectionDisplay = view.rootObject()->findChild<chameleon::ChangeDetectionDisplay*>("changeDetectionDisplay");
     auto logarithmicDisplay = view.rootObject()->findChild<chameleon::LogarithmicDisplay*>("logarithmicDisplay");
-    auto recorder = view.rootObject()->findChild<chameleon::Recorder*>("recorder");
+    auto frameGenerator = view.rootObject()->findChild<chameleon::FrameGenerator*>("frameGenerator");
 
     auto camera = opalKellyAtisSepia::make_logObservable(
         sepia::make_split(
