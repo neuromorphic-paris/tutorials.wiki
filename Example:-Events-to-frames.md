@@ -47,6 +47,7 @@ int main(int argc, char *argv[]) {
     qmlRegisterType<chameleon::BackgroundCleaner>("BackgroundCleaner", 1, 0, "BackgroundCleaner");
     qmlRegisterType<chameleon::ChangeDetectionDisplay>("ChangeDetectionDisplay", 1, 0, "ChangeDetectionDisplay");
     qmlRegisterType<chameleon::LogarithmicDisplay>("LogarithmicDisplay", 1, 0, "LogarithmicDisplay");
+    qmlRegisterType<chameleon::FrameGenerator>("FrameGenerator", 1, 0, "FrameGenerator");
 
     QQuickView view;
     view.setResizeMode(QQuickView::SizeRootObjectToView);
@@ -55,6 +56,7 @@ int main(int argc, char *argv[]) {
 
     auto changeDetectionDisplay = view.rootObject()->findChild<chameleon::ChangeDetectionDisplay*>("changeDetectionDisplay");
     auto logarithmicDisplay = view.rootObject()->findChild<chameleon::LogarithmicDisplay*>("logarithmicDisplay");
+    auto frameGenerator = view.rootObject()->findChild<chameleon::FrameGenerator*>("frameGenerator");
 
     auto eventStreamObservable = sepia::make_eventStreamObservable(
         "/Users/Bob/Desktop/recording.es",
@@ -80,24 +82,7 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-Do not forget to change `"/Users/Bob/Desktop/recording.es"` to the actual path of the file you want to convert to frames.
-
-The recorder component is configured from the *main.qml*. It has the following special properties (in addition to regular Qt objects' properties):
-
-```qml
-Recorder {
-    interval: 40000 // interval defines the elapsed time between two frames in microseconds
-    initialTimestamp: 0 // initial timestamp used as time reference for timestamps
-    directory: "/path/to/the/recorded/frames/directory" // directory points to the directory where frames will be saved
-    onRendered: {} // onRendered is called just before a frame is generated
-                   // It exposes the parameters shotIndex and timestamp
-                   // The event handling thread will be blocked until acknowledgeRender() is called on Recorder.
-}
-```
-
-`onRendered` gives you the opportunity to log data related to other display components whenever a frame is generated. The function is mandatory and must call `acknowledgeRender()` even if you do not want to do anything but generating frames. Unlike Chameleon displays, which properties must be set only once, `interval`, `initialTimestamp` and `directory` can be changed whenever you want. Setting `directory` to an empty string disabled rendering.
-
-Here, we want to log the discards used by the logarithmic display. The *main.qml* file now contains:
+The `FrameGenerator` component is instantiated in the *main.qml* file. It does not have any special properties. Its size and position define the window area that will be converted to frames. Here, we want to capture the whole window. The *main.qml* file now contains:
 
 ```qml
 import QtQuick 2.3
@@ -105,7 +90,7 @@ import QtQuick.Layouts 1.1
 import BackgroundCleaner 1.0
 import ChangeDetectionDisplay 1.0
 import LogarithmicDisplay 1.0
-import Recorder 1.0
+import FrameGenerator 1.0
 
 Item {
     visible: true
