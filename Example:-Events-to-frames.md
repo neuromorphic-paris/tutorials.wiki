@@ -56,7 +56,6 @@ int main(int argc, char *argv[]) {
 
     auto changeDetectionDisplay = view.rootObject()->findChild<chameleon::ChangeDetectionDisplay*>("changeDetectionDisplay");
     auto logarithmicDisplay = view.rootObject()->findChild<chameleon::LogarithmicDisplay*>("logarithmicDisplay");
-    auto frameGenerator = view.rootObject()->findChild<chameleon::FrameGenerator*>("frameGenerator");
 
     auto eventStreamObservable = sepia::make_eventStreamObservable(
         "/Users/Bob/Desktop/recording.es",
@@ -82,7 +81,7 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-The `FrameGenerator` component is instantiated in the *main.qml* file. It does not have any special properties. Its size and position define the window area that will be converted to frames. Here, we want to capture the whole window. The *main.qml* file now contains:
+The `FrameGenerator` component is instantiated in the *main.qml* file. Its size and position define the window area that will be converted to frames. Here, we want to capture the whole window. The *main.qml* file now contains:
 
 ```qml
 import QtQuick 2.3
@@ -105,28 +104,21 @@ Item {
             backgroundCleaner.triggerDraw();
             changeDetectionDisplay.triggerDraw();
             logarithmicDisplay.triggerDraw();
-            recorder.triggerDraw();
+            frameGenerator.triggerDraw();
         }
     }
 
     Recorder {
-        objectName: "recorder"
-        id: recorder
-        interval: 40000
-        initialTimestamp: 0
-        anchors.fill: parent
-        directory: '/path/to/the/recorded/frames/directory'
-        onRendered: {
-            var discards = logarithmicDisplay.discards;
-            console.log('Shot index:', shotIndex, ', timestamp:', timestamp, ', black discard:', discards.x, ', white discard:', discards.y);
-            recorder.acknowledgeRender();
-        }
+        objectName: "frameGenerator"
+        id: frameGenerator
+        width: item.width
+        height: item.height
     }
 
     BackgroundCleaner {
         id: backgroundCleaner
-        anchors.fill: parent
-        color: "#000000"
+        width: item.width
+        height: item.height
     }
 
     RowLayout {
@@ -144,8 +136,6 @@ Item {
             Layout.fillHeight: true
             Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
             canvasSize: "304x240"
-            decay: 5e5
-            initialTimestamp: 0
         }
 
         LogarithmicDisplay {
@@ -155,16 +145,12 @@ Item {
             Layout.fillHeight: true
             Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
             canvasSize: "304x240"
-            discardRatio: 0.01
-            colormap: LogarithmicDisplay.Heat
         }
     }
 }
 ```
 
-Do not forget to change `'/path/to/the/recorded/frames/directory'` to the actual path of the directory where you want to store the png images.
-
-The recorder component is triggered by timestamps, so that the output frame do not depend on the execution speed. Therefore, we need to retrieve the recorder component in the *main.cpp* file, and use its `push` method to send it timestamps.
+The `FrameGenerator` component is triggered by its function `saveFrameTo`. Therefore, we need to retrieve the recorder component in the *main.cpp* file. When `saveFrameTo` is called, the frame generator makes sure that every event that happened before the call is actually displayed. Here, we want to save a frame every 20000 microseconds (50 fps).
 
 The `main.cpp` file now contains:
 
@@ -226,5 +212,3 @@ int main(int argc, char *argv[]) {
     return app.exec();
 }
 ```
-
-The recorder is actually triggered by the first event which must not be on the current frame. Therefore, the recorder must be the first Chameleon component to which an event is pushed. The recorder's `push` function blocks the event handling thread until the rendering thread (which communicates with the GPU) saves a new frame. The event handling is then resumed.
