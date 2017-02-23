@@ -37,17 +37,16 @@ Item {
 
     BackgroundCleaner {
         id: backgroundCleaner
-        anchors.fill: parent
-        color: "#000000"
+        width: item.width
+        height: item.height
     }
 
     ChangeDetectionDisplay {
         objectName: "changeDetectionDisplay"
         id: changeDetectionDisplay
-        anchors.fill: parent
+        width: item.width
+        height: item.height
         canvasSize: "304x240"
-        decay: 5e5
-        initialTimestamp: 0
         onPaintAreaChanged: {
             blobDisplay.width = paintArea.width
             blobDisplay.height = paintArea.height
@@ -87,7 +86,7 @@ To track the blobs, we use the `tarsier::TrackBlobs` handler. We use twelve init
 The `main.cpp` file now contains:
 
 ```cpp
-#include <opalKellyAtisSepia.hpp>
+#include <sepia.hpp>
 #include <tarsier/maskIsolated.hpp>
 #include <tarsier/replicate.hpp>
 #include <tarsier/trackBlobs.hpp>
@@ -113,7 +112,8 @@ int main(int argc, char *argv[]) {
     auto blobDisplay = view.rootObject()->findChild<chameleon::BlobDisplay*>("blobDisplay");
     auto hiddenBlobDisplay = view.rootObject()->findChild<chameleon::BlobDisplay*>("hiddenBlobDisplay");
 
-    auto camera = opalKellyAtisSepia::make_camera(
+    auto eventStreamObservable = opalKellyAtisSepia::make_eventStreamObservable(
+        "/Users/Bob/Desktop/recording.es",
         sepia::make_split(
             tarsier::make_maskIsolated<sepia::ChangeDetection>(
                 opalKellyAtisSepia::Camera::width(),
@@ -197,6 +197,6 @@ HEADERS += /usr/local/include/chameleon/backgroundCleaner.hpp \
            /usr/local/include/chameleon/blobDisplay.hpp
 SOURCES += main.cpp
 INCLUDEPATH += /usr/local/include
-LIBS += -L/usr/local/lib -lopalkellyfrontpanel
+LIBS += -L/usr/local/lib -lpthread
 RESOURCES += qml.qrc
 ```
