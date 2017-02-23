@@ -195,7 +195,7 @@ int main(int argc, char *argv[]) {
     std::size_t frameIndex = 0;
 
     auto eventStreamObservable = sepia::make_eventStreamObservable(
-        "/Users/Alex/idv/libraries/sepia/test/sepiaTest.es",
+        "/Users/Bob/Desktop/recording.es",
         sepia::make_split(
             [
                 firstTimestamp,
@@ -210,12 +210,11 @@ int main(int argc, char *argv[]) {
                     firstTimestamp = changeDetection.timestamp;
                 }
                 if (changeDetection.timestamp - firstTimestamp >= 20000 * frameIndex) {
-                    frameGenerator->saveFrameTo(std::string("/Users/Alex/Desktop/test/") + std::to_string(frameIndex) + ".png");
+                    frameGenerator->saveFrameTo(std::string("/Users/Bob/Desktop/frames/") + std::to_string(frameIndex) + ".png");
                     const auto discards = logarithmicDisplay->discards();
                     std::cout << "Frame " << frameIndex << ": black discard: " << discards.x() << ", " << "whiteDiscard: " << discards.y() << std::endl;
                     ++frameIndex;
                 }
-
                 changeDetectionDisplay->push(changeDetection);
             },
             tarsier::make_stitch<sepia::ThresholdCrossing, ExposureMeasurement>(
