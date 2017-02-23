@@ -2,11 +2,11 @@ This wiki is a git repository on its own. Feel free to modify anything, as chang
 
 The files associated with each tutorial are stored in the repository. 
 
-The three following tutorials provide a general introduction for building ATIS applications. Notably, the first tutorial guides you in installing the libraries and setting up a development environment.
+The three following tutorials provide a general introduction for building EventStream applications. Notably, the first tutorial guides you in installing the libraries and setting up a development environment.
 
-1. [[Create an ATIS printer|1. Create an ATIS printer]]
-2. [[Create an ATIS event counter|2. Create an ATIS event counter]]
-3. [[Create an ATIS viewer|3. Create an ATIS viewer]]
+1. [[Create an event stream printer|1. Create an event stream printer]]
+2. [[Create an event stream counter|2. Create an event stream counter]]
+3. [[Create an event stream viewer|3. Create an event stream viewer]]
 
 For specific user guides and documentation, refer to the libraries' wikis:
 -  [Sepia's wiki](https://github.com/neuromorphic-paris/sepia/wiki)
