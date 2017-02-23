@@ -1,4 +1,4 @@
-The events-to-frames example implements an ATIS file reader which saves screenshots of the screen as png images. The recorder also logs the black and white discards (used for tone-mapping) associated with each frame.
+The events-to-frames example implements an EventStream file reader which saves screenshots of the screen as png images. The recorder also logs the black and white discards (used for tone-mapping) associated with each frame.
 
 It focuses on the [FrameGenerator](https://github.com/neuromorphic-paris/chameleon/wiki/FrameGenerator) from the Chameleon library, and uses the [Event Stream observable](https://github.com/neuromorphic-paris/sepia/wiki/sepia%3A%3AEventStreamObservable) from the Sepia library.
 
@@ -16,21 +16,21 @@ HEADERS += /usr/local/include/chameleon/backgroundCleaner.hpp \
            /usr/local/include/chameleon/frameGenerator.hpp
 SOURCES += main.cpp
 INCLUDEPATH += /usr/local/include
-LIBS += -L/usr/local/lib -lopalkellyfrontpanel
+LIBS += -L/usr/local/lib -lptread
 RESOURCES += qml.qrc
 ```
 
-This header must be included in the *main.cpp* file. As other Chameleon components, it must be registered to qml. Since we want to read events from a file instead of a camera, replace `opalKellyAtisSepia::make_camera` with `opalKellyAtisSepia::make_logObservable`.
+This header must be included in the *main.cpp* file. As other Chameleon components, it must be registered to qml.
 
 The `main.cpp` file now contains:
 
 ```cpp
-#include <opalKellyAtisSepia.hpp>
+#include <sepia.hpp>
 #include <tarsier/stitch.hpp>
 #include <chameleon/backgroundCleaner.hpp>
 #include <chameleon/changeDetectionDisplay.hpp>
 #include <chameleon/logarithmicDisplay.hpp>
-#include <chameleon/recorder.hpp>
+#include <chameleon/frameGenerator.hpp>
 #include <QGuiApplication>
 #include <QtQuick/QQuickView>
 
@@ -55,16 +55,16 @@ int main(int argc, char *argv[]) {
 
     auto changeDetectionDisplay = view.rootObject()->findChild<chameleon::ChangeDetectionDisplay*>("changeDetectionDisplay");
     auto logarithmicDisplay = view.rootObject()->findChild<chameleon::LogarithmicDisplay*>("logarithmicDisplay");
-    auto recorder = view.rootObject()->findChild<chameleon::Recorder*>("recorder");
 
-    auto camera = opalKellyAtisSepia::make_logObservable(
+    auto eventStreamObservable = sepia::make_eventStreamObservable(
+        "/Users/Bob/Desktop/recording.es",
         sepia::make_split(
             [changeDetectionDisplay](sepia::ChangeDetection changeDetection) -> void {
                 changeDetectionDisplay->push(changeDetection);
             },
             tarsier::make_stitch<sepia::ThresholdCrossing, ExposureMeasurement>(
-                opalKellyAtisSepia::Camera::width(),
-                opalKellyAtisSepia::Camera::height(),
+                304,
+                240,
                 [](sepia::ThresholdCrossing secondThresholdCrossing, uint64_t timeDelta) -> ExposureMeasurement {
                     return ExposureMeasurement{secondThresholdCrossing.x, secondThresholdCrossing.y, timeDelta};
                 },
@@ -73,15 +73,14 @@ int main(int argc, char *argv[]) {
                 }
             )
         ),
-        [](std::exception_ptr) {},
-        "/path/to/input.oka"
+        [](std::exception_ptr) {}
     );
 
     return app.exec();
 }
 ```
 
-Do not forget to change `"/path/to/input.oka"` to the actual path of the file you want to convert to frames.
+Do not forget to change `"/Users/Bob/Desktop/recording.es"` to the actual path of the file you want to convert to frames.
 
 The recorder component is configured from the *main.qml*. It has the following special properties (in addition to regular Qt objects' properties):
 
