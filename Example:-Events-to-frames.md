@@ -212,3 +212,5 @@ int main(int argc, char *argv[]) {
     return app.exec();
 }
 ```
+
+`saveFrameTo` will fail if the directory to which you want to save the frame does not exist.
