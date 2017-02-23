@@ -164,6 +164,8 @@ The `main.cpp` file now contains:
 #include <QGuiApplication>
 #include <QtQuick/QQuickView>
 
+#include <iostream>
+
 /// ExposureMeasurement holds the parameters of an exposure measurement.
 struct ExposureMeasurement {
     size_t x;
@@ -193,13 +195,14 @@ int main(int argc, char *argv[]) {
     std::size_t frameIndex = 0;
 
     auto eventStreamObservable = sepia::make_eventStreamObservable(
-        "/Users/Bob/Desktop/recording.es",
+        "/Users/Alex/idv/libraries/sepia/test/sepiaTest.es",
         sepia::make_split(
             [
                 firstTimestamp,
                 firstTimestampSet,
                 frameIndex,
                 changeDetectionDisplay,
+                logarithmicDisplay,
                 frameGenerator
             ](sepia::ChangeDetection changeDetection) mutable -> void {
                 if (!firstTimestampSet) {
@@ -207,9 +210,12 @@ int main(int argc, char *argv[]) {
                     firstTimestamp = changeDetection.timestamp;
                 }
                 if (changeDetection.timestamp - firstTimestamp >= 20000 * frameIndex) {
-                    frameGenerator->saveFrameTo(std::string("/Users/Bob/Desktop/frames/") + std::to_string(frameIndex) + ".png");
+                    frameGenerator->saveFrameTo(std::string("/Users/Alex/Desktop/test/") + std::to_string(frameIndex) + ".png");
+                    const auto discards = logarithmicDisplay->discards();
+                    std::cout << "Frame " << frameIndex << ": black discard: " << discards.x() << ", " << "whiteDiscard: " << discards.y() << std::endl;
                     ++frameIndex;
                 }
+
                 changeDetectionDisplay->push(changeDetection);
             },
             tarsier::make_stitch<sepia::ThresholdCrossing, ExposureMeasurement>(
@@ -228,7 +234,6 @@ int main(int argc, char *argv[]) {
 
     return app.exec();
 }
-
 ```
 
 `saveFrameTo` will freeze the display if the directory to which you want to save the frame does not exist.
