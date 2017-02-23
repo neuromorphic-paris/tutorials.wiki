@@ -155,7 +155,7 @@ The `FrameGenerator` component is triggered by its function `saveFrameTo`. There
 The `main.cpp` file now contains:
 
 ```cpp
-#include <opalKellyAtisSepia.hpp>
+#include <sepia.hpp>
 #include <tarsier/stitch.hpp>
 #include <chameleon/backgroundCleaner.hpp>
 #include <chameleon/changeDetectionDisplay.hpp>
@@ -188,15 +188,33 @@ int main(int argc, char *argv[]) {
     auto logarithmicDisplay = view.rootObject()->findChild<chameleon::LogarithmicDisplay*>("logarithmicDisplay");
     auto frameGenerator = view.rootObject()->findChild<chameleon::FrameGenerator*>("frameGenerator");
 
-    auto camera = opalKellyAtisSepia::make_logObservable(
+    uint64_t firstTimestamp = 0;
+    auto firstTimestampSet = false;
+    std::size_t frameIndex = 0;
+
+    auto eventStreamObservable = sepia::make_eventStreamObservable(
+        "/Users/Bob/Desktop/recording.es",
         sepia::make_split(
-            [changeDetectionDisplay, recorder](sepia::ChangeDetection changeDetection) -> void {
-                recorder->push(changeDetection.timestamp);
+            [
+                firstTimestamp,
+                firstTimestampSet,
+                frameIndex,
+                changeDetectionDisplay,
+                frameGenerator
+            ](sepia::ChangeDetection changeDetection) mutable -> void {
+                if (!firstTimestampSet) {
+                    firstTimestampSet = true;
+                    firstTimestamp = changeDetection.timestamp;
+                }
+                if (changeDetection.timestamp - firstTimestamp >= 20000 * frameIndex) {
+                    frameGenerator->saveFrameTo(std::string("/Users/Bob/Desktop/frames/") + std::to_string(frameIndex) + ".png");
+                    ++frameIndex;
+                }
                 changeDetectionDisplay->push(changeDetection);
             },
             tarsier::make_stitch<sepia::ThresholdCrossing, ExposureMeasurement>(
-                opalKellyAtisSepia::Camera::width(),
-                opalKellyAtisSepia::Camera::height(),
+                304,
+                240,
                 [](sepia::ThresholdCrossing secondThresholdCrossing, uint64_t timeDelta) -> ExposureMeasurement {
                     return ExposureMeasurement{secondThresholdCrossing.x, secondThresholdCrossing.y, timeDelta};
                 },
@@ -205,12 +223,12 @@ int main(int argc, char *argv[]) {
                 }
             )
         ),
-        [](std::exception_ptr) {},
-        "/path/to/input.oka"
+        [](std::exception_ptr) {}
     );
 
     return app.exec();
 }
+
 ```
 
-`saveFrameTo` will fail if the directory to which you want to save the frame does not exist.
+`saveFrameTo` will freeze the display if the directory to which you want to save the frame does not exist.
