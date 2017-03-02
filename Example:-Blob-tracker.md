@@ -7,7 +7,7 @@ It focuses on the following Tarsier handlers:
 
 It also uses the [BlobDisplay](https://github.com/neuromorphic-paris/chameleon/wiki/blobDisplay) from the Chameleon library.
 
-We aim at creating a change detection display with ellipses drawn on top to show the blob trackers. We are going to use two blob displays: one for the trackers on the visible layer, and one for the trackers on the hidden layer. The blob display must be shaped after the change detection display. We use the `onPaintAreaChanged` callback to change the blob display position and size whenever the change detection display is modified. The `Timer` must trigger both the change detection display and the blob display. The latter is trigger with the `update` function.
+We aim at creating a change detection display with ellipses drawn on top to show the blob trackers. We are going to use two blob displays: one for the trackers on the visible layer, and one for the trackers on the hidden layer. The blob display must be shaped after the change detection display. We use the `onPaintAreaChanged` callback to change the blob display position and size whenever the change detection display is modified. The `Timer` must trigger both the change detection display and the blob display. The latter is triggered with the `update` function.
 
 The *main.qml* file contains:
 
