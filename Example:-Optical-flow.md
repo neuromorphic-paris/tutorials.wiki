@@ -9,7 +9,8 @@ It also uses the [FlowDisplay](https://github.com/neuromorphic-paris/chameleon/w
 The `tarsier::ComputeFlow` handler compute the flow all the events it is given, regardless their `isIncrease` property. Since calculating the flow with both on and off events yields poor results, we add in this example a lambda function which filters on and off events, and instantiate two `tarsier::ComputeFlow` handlers.
 
 The *.pro* file contains:
-```
+
+```qmake
 TEMPLATE = app
 
 QT += qml quick
