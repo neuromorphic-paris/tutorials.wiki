@@ -24,3 +24,5 @@ INCLUDEPATH += /usr/local/include
 LIBS += -L/usr/local/lib -lpthread
 RESOURCES += qml.qrc
 ```
+
+The `main.cpp` file contains:
