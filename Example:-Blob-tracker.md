@@ -84,7 +84,7 @@ We want to mask isolated events to prevent noise from disturbing the gaussian tr
 
 To track the blobs, we use the `tarsier::TrackBlobs` handler. We use twelve initial trackers and decent parameters. These settings need to be adapted to each task. The blob tracker expects seven callback: three callbacks (*promote* - *update* - *demote*) for both the visible and hidden layers, and one common *delete* callback.
 
-The `main.cpp` file now contains:
+The *main.cpp* file now contains:
 
 ```cpp
 #include <sepia.hpp>
@@ -187,7 +187,7 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-Before compiling, the `blobTracker.pro` file must be edited to contain:
+Before compiling, the *.pro* file must be edited to contain:
 
 ```qmake
 TEMPLATE = app
