@@ -16,3 +16,4 @@ For specific user guides and documentation, refer to the libraries' wikis:
 The following pages describe example projects which focus on specific applications:
 - [[Example: Blob tracker]]
 - [[Example: Events to frames]]
+- [[Example: Optical flow]]
