@@ -125,7 +125,7 @@ int main()
 }
 
 
-Set the correct path fo the file "sepiaTest.es".
+Set the correct path for the file "sepiaTest.es".
 
 Compile and run the application.
 
