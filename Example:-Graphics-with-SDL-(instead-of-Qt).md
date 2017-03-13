@@ -8,16 +8,25 @@ Having completed Create an event stream counter
 Steps
 
 To-do list
+
 Install SDL 2
+
 Create a Non-Qt Application
+
 The event handlers cascade
+
 Display the events
+
 To-do list
 
 To install SDL2 on Linux:
+
 1) Go to the website www.libsdl.org/download-2.0.php
+
 2) Download your preferred archive file (in our case SDL2-2.0.5.tar.gz)
+
 3) Unpack the archive in your preferred directory
+
 4) In that directory execute: 
       ./configure
       make
