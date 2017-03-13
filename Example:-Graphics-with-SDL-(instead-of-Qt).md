@@ -24,13 +24,13 @@ Display the events
 1.3) Unpack the archive in your preferred directory
 
 1.4) In that directory execute: 
-
+```sh
       ./configure
 
       make
 
       make install
-
+```
 
 2) Create a Non-Qt Project
 
