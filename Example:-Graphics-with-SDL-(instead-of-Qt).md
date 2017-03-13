@@ -39,7 +39,7 @@ Let's start by creating a new project. The application has graphical components 
 Among the generated files, we won't need the deployment.pri file. If present, remove the line include(deployment.pri) from the .pro file. Add c++11 to CONFIG, pthread and SDL2 to the linked libraries and /usr/local/include to INCLUDEPATH.
 
 The .pro file now contains:
-
+```pro
 TEMPLATE = app
 
 QT += qml quick
@@ -53,7 +53,7 @@ INCLUDEPATH += /usr/local/include
 LIBS += -L/usr/local/lib -lpthread -lSDL2
 
 RESOURCES += qml.qrc
-
+```
 
 Modify the main.cpp file in the following way:
 
