@@ -1,4 +1,4 @@
-Goal: Develop an application to display the change detections stored in an Event Stream file.
+** Goal: Develop an application to display the change detections stored in an Event Stream file. **
 
 Duration: 15 minutes.
 
@@ -17,7 +17,6 @@ The event handlers cascade
 
 Display the events
 
-To-do list
 
 To install SDL2 on Linux:
 
