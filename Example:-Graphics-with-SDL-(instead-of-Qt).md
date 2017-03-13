@@ -1,4 +1,4 @@
-** Goal: Develop an application to display the change detections stored in an Event Stream file. **
+Goal: Develop an application to display the change detections stored in an Event Stream file.
 
 Duration: 15 minutes.
 
