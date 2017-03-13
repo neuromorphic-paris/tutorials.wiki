@@ -9,12 +9,6 @@ Prerequisites: Having completed Create an event stream counter
 
 Steps:
 
-
-The event handlers cascade
-
-Display the events
-
-
 1) Install SDL2 on Linux:
 
 1.1) Go to the website www.libsdl.org/download-2.0.php
@@ -25,11 +19,9 @@ Display the events
 
 1.4) In that directory execute: 
 ```sh
-      ./configure
-
-      make
-
-      make install
+./configure
+make
+make install
 ```
 
 2) Create a Non-Qt Project
@@ -38,18 +30,14 @@ Let's start by creating a new project. The application has graphical components 
 
 Among the generated files, we won't need the deployment.pri file. If present, remove the line include(deployment.pri) from the .pro file. Add c++11 to CONFIG, pthread and SDL2 to the linked libraries and /usr/local/include to INCLUDEPATH.
 
-The .pro file now contains:
+The new .pro file now will look like:
 ```pro
 TEMPLATE = app
-
 QT += qml quick
-
 CONFIG += c++11
-
 SOURCES += main.cpp
 
 INCLUDEPATH += /usr/local/include
-
 LIBS += -L/usr/local/lib -lpthread -lSDL2
 
 RESOURCES += qml.qrc
@@ -57,21 +45,18 @@ RESOURCES += qml.qrc
 
 Modify the main.cpp file in the following way:
 
+```cpp
 
+#include <sepia.hpp>
+#include "SDL2/SDL.h"
 
-`#include <sepia.hpp>`
+SDL_Renderer    *renderer;
+SDL_Window      *window;
 
-`#include "SDL2/SDL.h"`
+int     ImageSizeX = 640, ImageSizeY = 480;
 
-`SDL_Renderer    *renderer;`
-
-`SDL_Window      *window;`
-
-`int     ImageSizeX = 640, ImageSizeY = 480;`
-
-`int     scale = 2;`
-
-`long    et_thr=0;`
+int     scale = 2;
+long    et_thr=0;
 
 void handleEvent(sepia::Event event)  // handleEvent is an event callback for an event stream observable.
 {
@@ -112,17 +97,16 @@ int main()
 
     window = SDL_CreateWindow("SDL Event Handler",0,20, WinSizeX,WinSizeY, 0);
     renderer = SDL_CreateRenderer(window, -1, 0);
-    SDL_SetRenderDrawColor(renderer, 212,208,200, 255);
+    SDL_SetRenderDrawColor(renderer, 212,208,200, 255);  //  Let's make a gray background
     SDL_RenderClear(renderer);
 
-
     auto eventStreamObservable = sepia::make_eventStreamObservable("../Data/sepiaTest.es", handleEvent, handleException);
-
 
     SDL_Delay(10000);
     SDL_Quit();
     return (0);
 }
+```
 
 
 Set the correct path for the file "sepiaTest.es".
