@@ -17,4 +17,4 @@ The following pages describe example projects which focus on specific applicatio
 - [[Example: Blob tracker]]
 - [[Example: Events to frames]]
 - [[Example: Optical flow]]
-- [[Example: Work without Qt]]
+- [[Example: Graphics with SDL (instead of Qt)]]
