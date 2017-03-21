@@ -44,8 +44,8 @@ Thanks to Premake, the following workflows are compatible: two developers may wo
 
 ### IDE
 1. Edit *premake.lua*'s variable `mocFiles` (line 14) to list the Chameleon displays you want to use.
-2. Go to your application directory and run `premake4 [ide]`. `[ide]` can be `xcode3`, `codeblocks` or `codelite`. This will generate a build directory containing a project file for your IDE. This project file is linked to the files in the source directory: any changes applied from the IDE will modify the actual files.
-3. Edit the source code. You can use your IDE to create new files as long as you save them in the *source* directory. If you want to add or remove Chameleon displays, go back to step 1.
+2. Go to your application directory and run `premake4 [ide]`. `[ide]` can be `xcode3`, `codeblocks` or `codelite`. This will generate a build directory containing a project file for the IDE. This project file is linked to the files in the source directory: any changes applied from the IDE will modify the actual files.
+3. Edit the source code. You can use the IDE to create new files as long as you save them in the *source* directory. If you want to add or remove Chameleon displays, go back to step 1.
 4. Compile and run the code using the IDE's interface. 
 5. Go back to step 3 if you are not happy with the result yet.
 
