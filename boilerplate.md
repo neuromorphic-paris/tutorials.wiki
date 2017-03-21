@@ -39,7 +39,7 @@ Thanks to Premake, the following workflows are compatible: two developers may wo
 2. Go to your application directory and run `premake4 gmake`. This will generate a build directory containing a [Makefile](https://en.wikipedia.org/wiki/Makefile) listing the application files, and take care of Qt's pre-compilation step.
 3. Edit the source code. If you want to add source files to your code, create them in the directory *source* and go back to step 2. If you want to add or remove Chameleon displays, go back to step 1.
 4. Go to the *build* directory and run `make`.
-5. Go to the *release* directory and run `./myProject`.
+5. Go to the *Release* directory and run `./myProject`.
 6. Go back to step 3 if you are not happy with the result yet.
 
 ### IDE
