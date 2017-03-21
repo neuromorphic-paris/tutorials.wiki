@@ -1,8 +1,32 @@
 The boilerplate is a simple application meant as a starting point to quick start the development of your application. Download it by cloning the tutorials repository: `https://github.com/neuromorphic-paris/tutorials.git`.
 
+For the boilerplate to work, you need to install the Sepia, Tarsier and Chameleon libraries as described in 
+
 This application reads events from an Event Stream file and sends them to a cascade of event handlers. The last event handler calls the Chameleon library's [ChangeDetectionDisplay](https://github.com/neuromorphic-paris/chameleon/wiki/changeDetectionDisplay) to display the resulting events.
 
 The first event handler is implemented in a separate file like a Tarsier handler (see `source/mySeriousEventHandler.hpp`). It is the recommended way to implement complex handlers meant to be used in several projects.
 
 The second event handler is implemented in the main function as a lambda function (see `source/myProject.cpp`). Implementing event handlers as lambda functions is easier, but yields less re-usable code. As such, lambda functions should be used for application-specific tasks (such as calling a Chameleon display) or for fast prototyping.
+
+The boilerplate includes code to call [moc](http://doc.qt.io/qt-5/moc.html), which is Qt's code generator. Since Qt's version varies over time and from an operating system to another, you need to manually edit three lines (`18`, `19` and `20`) in the file `premake4.lua` to match your version. Examples for a few platforms are given below.
+
+__Debian 8__
+
+```lua
+local mocCommand = '/usr/lib/x86_64-linux-gnu/qt5/bin/moc' -- must point to the moc executable
+local qtIncludeDirectory = '/usr/include/x86_64-linux-gnu/qt5' -- must point to the directory containing Qt's headers
+local qtLibDirectory = '/usr/lib/x86_64-linux-gnu' -- must point to the directory containing Qt's dynamic libraries
+```
+
+__ macOS Sierra with Homebrew Qt__
+
+```lua
+local mocCommand = '/usr/local/Cellar/qt5/5.8.0_1/bin/moc' -- must point to the moc executable
+local qtIncludeDirectory = '/usr/local/Cellar/qt5/5.8.0_1/include' -- must point to the directory containing Qt's headers
+local qtLibDirectory = '/usr/local/Cellar/qt5/5.8.0_1/lib' -- must point to the directory containing Qt's dynamic libraries
+```
+
+Here's the workflow for boilerplate-based applications:
+1. 
+
 
