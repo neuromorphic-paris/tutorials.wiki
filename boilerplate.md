@@ -1,6 +1,6 @@
 The boilerplate is a simple application meant as a starting point to quick start the development of your application. Download it by cloning the tutorials repository: `https://github.com/neuromorphic-paris/tutorials.git`.
 
-For the boilerplate to work, you need to install the Sepia, Tarsier and Chameleon libraries as described in 
+For the boilerplate to work, you need to install the Sepia, Tarsier and Chameleon libraries, as described in [[Create an event stream printer|1. Create an event stream printer]].
 
 This application reads events from an Event Stream file and sends them to a cascade of event handlers. The last event handler calls the Chameleon library's [ChangeDetectionDisplay](https://github.com/neuromorphic-paris/chameleon/wiki/changeDetectionDisplay) to display the resulting events.
 
@@ -18,7 +18,7 @@ local qtIncludeDirectory = '/usr/include/x86_64-linux-gnu/qt5' -- must point to 
 local qtLibDirectory = '/usr/lib/x86_64-linux-gnu' -- must point to the directory containing Qt's dynamic libraries
 ```
 
-__ macOS Sierra with Homebrew Qt__
+__ macOS Sierra with Homebrew's Qt__
 
 ```lua
 local mocCommand = '/usr/local/Cellar/qt5/5.8.0_1/bin/moc' -- must point to the moc executable
@@ -26,7 +26,7 @@ local qtIncludeDirectory = '/usr/local/Cellar/qt5/5.8.0_1/include' -- must point
 local qtLibDirectory = '/usr/local/Cellar/qt5/5.8.0_1/lib' -- must point to the directory containing Qt's dynamic libraries
 ```
 
+
 Here's the workflow for boilerplate-based applications:
 1. 
-
 
