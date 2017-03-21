@@ -14,7 +14,7 @@ The boilerplate includes code to call [moc](http://doc.qt.io/qt-5/moc.html), whi
 
 __Debian 8__
 
-*premake4.lua, lines 18, 19 and 20*
+*premake4.lua*, lines 18, 19 and 20
 ```lua
 local mocCommand = '/usr/lib/x86_64-linux-gnu/qt5/bin/moc' -- must point to the moc executable
 local qtIncludeDirectory = '/usr/include/x86_64-linux-gnu/qt5' -- must point to the directory containing Qt's headers
@@ -23,7 +23,7 @@ local qtLibDirectory = '/usr/lib/x86_64-linux-gnu' -- must point to the director
 
 __macOS Sierra with Homebrew's Qt__
 
-*premake4.lua, lines 18, 19 and 20*
+*premake4.lua*, lines 18, 19 and 20
 ```lua
 local mocCommand = '/usr/local/Cellar/qt5/5.8.0_1/bin/moc' -- must point to the moc executable
 local qtIncludeDirectory = '/usr/local/Cellar/qt5/5.8.0_1/include' -- must point to the directory containing Qt's headers
@@ -33,9 +33,9 @@ local qtLibDirectory = '/usr/local/Cellar/qt5/5.8.0_1/lib' -- must point to the 
 ## Workflow
 
 Here's the workflow to develop boilerplate-based applications with any code editor:
-1. Edit **
-1. Run `premake4 gmake` from your application directory. It will generate a [Makefile](https://en.wikipedia.org/wiki/Makefile) listing the files 
+1. Edit *premake.lua*'s variable `mocFiles` (line 14) to list the Chameleon displays you want to use.
+2. Run `premake4 gmake` from your application directory. It will generate a [Makefile](https://en.wikipedia.org/wiki/Makefile) listing the application files, and take care of Qt's pre-compilation step.
+3. Edit the source code. If you want to add source files to your code, create them in the directory *source* and return to step 2.
 
 
 Here's the workflow to develop boilerplate-based applications with an IDE:
-
