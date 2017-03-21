@@ -2,6 +2,8 @@ The boilerplate is a simple application meant as a starting point to quick start
 
 For the boilerplate to work, you need to install the Sepia, Tarsier and Chameleon libraries, as described in [[Create an event stream printer|1. Create an event stream printer]].
 
+## Content
+
 This application reads events from an Event Stream file and sends them to a cascade of event handlers. The last event handler calls the Chameleon library's [ChangeDetectionDisplay](https://github.com/neuromorphic-paris/chameleon/wiki/changeDetectionDisplay) to display the resulting events.
 
 The first event handler is implemented in a separate file like a Tarsier handler (see `source/mySeriousEventHandler.hpp`). It is the recommended way to implement complex handlers meant to be used in several projects.
@@ -26,6 +28,7 @@ local qtIncludeDirectory = '/usr/local/Cellar/qt5/5.8.0_1/include' -- must point
 local qtLibDirectory = '/usr/local/Cellar/qt5/5.8.0_1/lib' -- must point to the directory containing Qt's dynamic libraries
 ```
 
+## Workflow
 
 Here's the workflow for boilerplate-based applications:
 1. 
