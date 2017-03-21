@@ -18,7 +18,7 @@ local qtIncludeDirectory = '/usr/include/x86_64-linux-gnu/qt5' -- must point to 
 local qtLibDirectory = '/usr/lib/x86_64-linux-gnu' -- must point to the directory containing Qt's dynamic libraries
 ```
 
-__ macOS Sierra with Homebrew's Qt__
+__macOS Sierra with Homebrew's Qt__
 
 ```lua
 local mocCommand = '/usr/local/Cellar/qt5/5.8.0_1/bin/moc' -- must point to the moc executable
