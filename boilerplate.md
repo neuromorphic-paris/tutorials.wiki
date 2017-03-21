@@ -32,6 +32,8 @@ local qtLibDirectory = '/usr/local/Cellar/qt5/5.8.0_1/lib' -- must point to the 
 
 ## Workflow
 
+Thanks to Premake, the preceding workflows are compatible: two developers may work on the same project but use distinct code editors / IDEs.
+
 ### Code editor + make
 1. Edit *premake.lua*'s variable `mocFiles` (line 14) to list the Chameleon displays you want to use.
 2. Go to your application directory and run `premake4 gmake`. This will generate a build directory containing a [Makefile](https://en.wikipedia.org/wiki/Makefile) listing the application files, and take care of Qt's pre-compilation step.
@@ -47,6 +49,4 @@ local qtLibDirectory = '/usr/local/Cellar/qt5/5.8.0_1/lib' -- must point to the 
 4. Compile and run the code using the IDE's interface. 
 5. Go back to step 3 if you are not happy with the result yet.
 
-Note for
-
-Thanks to Premake, the preceding workflows are compatible: two developers may work on the same project but use distinct code editors / IDEs.
+For macOS users: though the command's name is `xcode3`, the generated project is compatible with more recent versions of Xcode. However, the IDE will raise a warning (yellow sign in the top bar), which can be resolved by clicking on it.
