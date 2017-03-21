@@ -32,7 +32,7 @@ local qtLibDirectory = '/usr/local/Cellar/qt5/5.8.0_1/lib' -- must point to the 
 
 ## Workflow
 
-Thanks to Premake, the preceding workflows are compatible: two developers may work on the same project but use distinct code editors / IDEs.
+Thanks to Premake, the following workflows are compatible: two developers may work on the same project but use distinct code editors / IDEs.
 
 ### Code editor + make
 1. Edit *premake.lua*'s variable `mocFiles` (line 14) to list the Chameleon displays you want to use.
