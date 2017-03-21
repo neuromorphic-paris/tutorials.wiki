@@ -2,7 +2,7 @@ The events-to-frames example implements an EventStream file reader which saves s
 
 It focuses on the [FrameGenerator](https://github.com/neuromorphic-paris/chameleon/wiki/FrameGenerator) from the Chameleon library, and uses the [Event Stream observable](https://github.com/neuromorphic-paris/sepia/wiki/sepia%3A%3AEventStreamObservable) from the Sepia library.
 
-Let's start from the [[Event Stream viewer files|3.-Create-an-event-stream-viewer]]. Add the file `/usr/local/include/chameleon/frameGenerator.hpp` to the project's *.pro* file, which contains:
+Let's start from the [[event stream viewer's files|3.-Create-an-event-stream-viewer]]. Add the file `/usr/local/include/chameleon/frameGenerator.hpp` to the project's *.pro* file, which contains:
 
 ```qmake
 TEMPLATE = app
