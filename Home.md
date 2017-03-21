@@ -18,3 +18,5 @@ The following pages describe example projects which focus on specific applicatio
 - [[Example: Events to frames]]
 - [[Example: Optical flow]]
 - [[Example: Graphics with SDL (instead of Qt)]]
+
+The [[Boilerplate]] is a simple project meant as a starting point to develop your own application. It lets you use your favorite code editor (including several IDEs) instead of QtCreator.
