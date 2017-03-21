@@ -13,6 +13,7 @@ The second event handler is implemented in the main function as a lambda functio
 The boilerplate includes code to call [moc](http://doc.qt.io/qt-5/moc.html), which is Qt's code generator. Since Qt's version varies over time and from an operating system to another, you need to manually edit three lines (18, 19 and 20) in the file *premake4.lua* to match your version. Examples for a few platforms are given below.
 
 __Debian 8__
+
 *premake4.lua, lines 18, 19 and 20*
 ```lua
 local mocCommand = '/usr/lib/x86_64-linux-gnu/qt5/bin/moc' -- must point to the moc executable
@@ -21,6 +22,7 @@ local qtLibDirectory = '/usr/lib/x86_64-linux-gnu' -- must point to the director
 ```
 
 __macOS Sierra with Homebrew's Qt__
+
 *premake4.lua, lines 18, 19 and 20*
 ```lua
 local mocCommand = '/usr/local/Cellar/qt5/5.8.0_1/bin/moc' -- must point to the moc executable
