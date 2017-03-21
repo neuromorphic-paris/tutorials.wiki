@@ -40,7 +40,7 @@ __Code editor + make__:
 5. Go to the *release* directory and run `./myProject`.
 6. Go back to step 3 if you are not happy with the result yet.
 
-__IDE__: Here's the workflow to develop boilerplate-based applications with an Integrated Development Environment (IDE):
+__IDE__:
 1. Edit *premake.lua*'s variable `mocFiles` (line 14) to list the Chameleon displays you want to use.
 2. Go to your application directory and run `premake4 [ide]`. `[ide]` can be `xcode3`, `codeblocks` or `codelite`. This will generate a build directory containing a project file for your IDE. This project file is linked to the files in the source directory: any changes applied from the IDE will modify the actual files.
 3. Edit the source code. You can use your IDE to create new files as long as you save them in the *source* directory. If you want to add or remove Chameleon displays, go back to step 1.
