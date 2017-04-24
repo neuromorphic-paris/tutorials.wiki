@@ -77,6 +77,26 @@ solution 'eventStreamViewer'
             includedirs {'/usr/local/include'}
 ```
 
+Since Qt's version varies over time and from an operating system to another, you need to manually edit three lines (18, 19 and 20) in this file to match your operating system and version. Examples for a few platforms are given below.
+
+__Debian 8__
+
+*premake4.lua*, lines 18, 19 and 20
+```lua
+local mocCommand = '/usr/lib/x86_64-linux-gnu/qt5/bin/moc' -- must point to the moc executable
+local qtIncludeDirectory = '/usr/include/x86_64-linux-gnu/qt5' -- must point to the directory containing Qt's headers
+local qtLibDirectory = '/usr/lib/x86_64-linux-gnu' -- must point to the directory containing Qt's dynamic libraries
+```
+
+__macOS Sierra with Homebrew's Qt__
+
+*premake4.lua*, lines 18, 19 and 20
+```lua
+local mocCommand = '/usr/local/Cellar/qt5/5.8.0_2/bin/moc' -- must point to the moc executable
+local qtIncludeDirectory = '/usr/local/Cellar/qt5/5.8.0_2/include' -- must point to the directory containing Qt's headers
+local qtLibDirectory = '/usr/local/Cellar/qt5/5.8.0_2/lib' -- must point to the directory containing Qt's dynamic libraries
+```
+
 ### Generic code editor + make
 1. Edit *premake4.lua*'s variable `mocFiles` (line 14) to list the Chameleon displays you want to use.
 2. Go to your application directory and run `premake4 gmake`. This will generate a build directory containing a [Makefile](https://en.wikipedia.org/wiki/Makefile) listing the application files, and take care of Qt's pre-compilation step.
