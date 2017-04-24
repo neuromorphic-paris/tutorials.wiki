@@ -8,24 +8,18 @@ It also uses the [FlowDisplay](https://github.com/neuromorphic-paris/chameleon/w
 
 The `tarsier::ComputeFlow` handler compute the flow all the events it is given, regardless their `isIncrease` property. Since calculating the flow with both on and off events yields poor results, we add in this example a lambda function which filters on and off events, and instantiate two `tarsier::ComputeFlow` handlers.
 
-The *.pro* file contains:
+The *premake4.lua* file must import the following Chameleon components:
 
-```qmake
-TEMPLATE = app
-
-QT += qml quick
-CONFIG += c++11
-
-HEADERS += /usr/local/include/chameleon/backgroundCleaner.hpp \
-           /usr/local/include/chameleon/changeDetectionDisplay.hpp \
-           /usr/local/include/chameleon/flowDisplay.hpp
-SOURCES += main.cpp
-INCLUDEPATH += /usr/local/include
-LIBS += -L/usr/local/lib -lpthread
-RESOURCES += qml.qrc
+```lua
+local mocFiles = { -- must contain Chameleon components paths
+    '/usr/local/include/chameleon/backgroundCleaner.hpp',
+    '/usr/local/include/chameleon/changeDetectionDisplay.hpp',
+    '/usr/local/include/chameleon/flowDisplay.hpp',
+}
 ```
 
 The *main.cpp* file contains:
+
 ```cpp
 #include <sepia.hpp>
 #include <tarsier/maskIsolated.hpp>
@@ -59,50 +53,46 @@ int main(int argc, char *argv[]) {
     format.setProfile(QSurfaceFormat::CoreProfile);
     QQuickView view;
     view.setFormat(format);
-    view.setResizeMode(QQuickView::SizeRootObjectToView);
+    view.setSource(QUrl::fromLocalFile("../../source/main.qml"));
     view.setSource(QUrl("qrc:/main.qml"));
     view.show();
 
     auto changeDetectionDisplay = view.rootObject()->findChild<chameleon::ChangeDetectionDisplay*>("changeDetectionDisplay");
     auto flowDisplay = view.rootObject()->findChild<chameleon::FlowDisplay*>("flowDisplay");
 
-    auto computeOnEventsFlow = tarsier::make_computeFlow<sepia::ChangeDetection, FlowEvent, 304, 240, 2, 15, 1000000>(
-        [](sepia::ChangeDetection changeDetection, double vx, double vy) -> FlowEvent {
+    auto computeOnEventsFlow = tarsier::make_computeFlow<sepia::DvsEvent, FlowEvent, 304, 240, 2, 15, 1000000>(
+        [](sepia::DvsEvent changeDetection, double vx, double vy) -> FlowEvent {
             return FlowEvent{changeDetection.x, changeDetection.y, changeDetection.timestamp, vx, vy};
         },
-        [flowDisplay](FlowEvent flowEvent) -> void {
+        [&](FlowEvent flowEvent) -> void {
             flowDisplay->push(flowEvent);
         }
     );
-    auto computeOffEventsFlow = tarsier::make_computeFlow<sepia::ChangeDetection, FlowEvent, 304, 240, 2, 15, 1000000>(
-        [](sepia::ChangeDetection changeDetection, double vx, double vy) -> FlowEvent {
+    auto computeOffEventsFlow = tarsier::make_computeFlow<sepia::DvsEvent, FlowEvent, 304, 240, 2, 15, 1000000>(
+        [](sepia::DvsEvent changeDetection, double vx, double vy) -> FlowEvent {
             return FlowEvent{changeDetection.x, changeDetection.y, changeDetection.timestamp, vx, vy};
         },
-        [flowDisplay](FlowEvent flowEvent) -> void {
+        [&](FlowEvent flowEvent) -> void {
             flowDisplay->push(flowEvent);
         }
     );
 
-    auto eventStreamObservable = sepia::make_eventStreamObservable(
+    auto eventStreamObservable = sepia::make_sepiaEventStreamObservable(
         "/Users/Bob/Desktop/recording.es",
         sepia::make_split(
-            tarsier::make_maskIsolated<sepia::ChangeDetection, 304, 240, 1000>(
-                [changeDetectionDisplay, &computeOnEventsFlow, &computeOffEventsFlow](sepia::ChangeDetection changeDetection) -> void {
-                    changeDetectionDisplay->push(changeDetection);
-                    if (changeDetection.isIncrease) {
-                        computeOnEventsFlow(changeDetection);
+            tarsier::make_maskIsolated<sepia::DvsEvent, 304, 240, 1000>(
+                [&](sepia::DvsEvent dvsEvent) -> void {
+                    changeDetectionDisplay->push(dvsEvent);
+                    if (dvsEvent.isIncrease) {
+                        computeOnEventsFlow(dvsEvent);
                     } else {
-                        computeOffEventsFlow(changeDetection);
+                        computeOffEventsFlow(dvsEvent);
                     }
                 }
             ),
             [](sepia::ThresholdCrossing) {}
         ),
-        [](std::exception_ptr) {},
-        sepia::EventStreamObservable::Dispatch::synchronouslyButSkipOffset,
-        []() -> bool {
-            return true;
-        }
+        [](std::exception_ptr) {}
     );
 
     return app.exec();
