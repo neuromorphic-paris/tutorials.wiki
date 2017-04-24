@@ -27,7 +27,7 @@ The *main.cpp* file contains:
 #include <chameleon/backgroundCleaner.hpp>
 #include <chameleon/changeDetectionDisplay.hpp>
 #include <chameleon/flowDisplay.hpp>
-#include <QGuiApplication>
+#include <QtGui/QGuiApplication>
 #include <QtQuick/QQuickView>
 
 /// FlowEvent represents the parameters of an optical flow update.
