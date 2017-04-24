@@ -193,6 +193,6 @@ The *premake4.lua* file must import the following Chameleon components:
 local mocFiles = { -- must contain Chameleon components paths
     '/usr/local/include/chameleon/backgroundCleaner.hpp',
     '/usr/local/include/chameleon/changeDetectionDisplay.hpp',
-    '/usr/local/include/chameleon/logarithmicDisplay.hpp',
+    '/usr/local/include/chameleon/blobDisplay.hpp',
 }
 ```
