@@ -17,8 +17,8 @@ The following pages describe example projects which focus on specific applicatio
 - [[Example: Blob tracker]]
 - [[Example: Events to frames]]
 - [[Example: Optical flow]]
-- [[Example: Graphics with SDL (instead of Qt)]]
 
 See also:
 - [[Premake workflows]] describes application development workflows that use either a generic code editor and the `make` command or an IDE.
 - [[boilerplate]] is a simple project meant as a starting point to develop your own application.
+- [[Example: Graphics with SDL (instead of Qt)]]
