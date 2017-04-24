@@ -2,22 +2,15 @@ The events-to-frames example implements an EventStream file reader which saves s
 
 It focuses on the [FrameGenerator](https://github.com/neuromorphic-paris/chameleon/wiki/FrameGenerator) from the Chameleon library, and uses the [Event Stream observable](https://github.com/neuromorphic-paris/sepia/wiki/sepia%3A%3AEventStreamObservable) from the Sepia library.
 
-Let's start from the [[event stream viewer's files|3.-Create-an-event-stream-viewer]]. Add the file `/usr/local/include/chameleon/frameGenerator.hpp` to the project's *.pro* file, which contains:
+Let's start from the [[event stream viewer's files|3.-Create-an-event-stream-viewer]]. The *premake4.lua* file must import the following Chameleon components:
 
-```qmake
-TEMPLATE = app
-
-QT += qml quick
-CONFIG += c++11
-
-HEADERS += /usr/local/include/chameleon/backgroundCleaner.hpp \
-           /usr/local/include/chameleon/changeDetectionDisplay.hpp \
-           /usr/local/include/chameleon/logarithmicDisplay.hpp \
-           /usr/local/include/chameleon/frameGenerator.hpp
-SOURCES += main.cpp
-INCLUDEPATH += /usr/local/include
-LIBS += -L/usr/local/lib -lptread
-RESOURCES += qml.qrc
+```lua
+local mocFiles = { -- must contain Chameleon components paths
+    '/usr/local/include/chameleon/backgroundCleaner.hpp',
+    '/usr/local/include/chameleon/changeDetectionDisplay.hpp',
+    '/usr/local/include/chameleon/logarithmicDisplay.hpp',
+    '/usr/local/include/chameleon/frameGenerator.hpp',
+}
 ```
 
 This header must be included in the *main.cpp* file. As other Chameleon components, it must be registered to qml.
