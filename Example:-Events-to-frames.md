@@ -13,7 +13,7 @@ local mocFiles = { -- must contain Chameleon components paths
 }
 ```
 
-This header must be included in the *main.cpp* file. As other Chameleon components, it must be registered to qml.
+The new header must be included in the *main.cpp* file. As other Chameleon components, it must be registered to qml.
 
 The `main.cpp` file now contains:
 
@@ -42,25 +42,31 @@ int main(int argc, char *argv[]) {
     qmlRegisterType<chameleon::LogarithmicDisplay>("LogarithmicDisplay", 1, 0, "LogarithmicDisplay");
     qmlRegisterType<chameleon::FrameGenerator>("FrameGenerator", 1, 0, "FrameGenerator");
 
+    QSurfaceFormat format;
+    format.setDepthBufferSize(24);
+    format.setStencilBufferSize(8);
+    format.setVersion(3, 3);
+    format.setProfile(QSurfaceFormat::CoreProfile);
     QQuickView view;
+    view.setFormat(format);
     view.setResizeMode(QQuickView::SizeRootObjectToView);
-    view.setSource(QUrl("qrc:/main.qml"));
+    view.setSource(QUrl::fromLocalFile("../../source/main.qml"));
     view.show();
 
     auto changeDetectionDisplay = view.rootObject()->findChild<chameleon::ChangeDetectionDisplay*>("changeDetectionDisplay");
     auto logarithmicDisplay = view.rootObject()->findChild<chameleon::LogarithmicDisplay*>("logarithmicDisplay");
 
-    auto eventStreamObservable = sepia::make_eventStreamObservable(
+    auto atisEventStreamObservable = sepia::make_atisEventStreamObservable(
         "/Users/Bob/Desktop/recording.es",
         sepia::make_split(
-            [changeDetectionDisplay](sepia::ChangeDetection changeDetection) -> void {
-                changeDetectionDisplay->push(changeDetection);
+            [&](sepia::DvsEvent dvsEvent) -> void {
+                changeDetectionDisplay->push(dvsEvent);
             },
             tarsier::make_stitch<sepia::ThresholdCrossing, ExposureMeasurement, 304, 240>(
                 [](sepia::ThresholdCrossing secondThresholdCrossing, uint64_t timeDelta) -> ExposureMeasurement {
                     return ExposureMeasurement{secondThresholdCrossing.x, secondThresholdCrossing.y, timeDelta};
                 },
-                [logarithmicDisplay](ExposureMeasurement exposureMeasurement) -> void {
+                [&](ExposureMeasurement exposureMeasurement) -> void {
                     logarithmicDisplay->push(exposureMeasurement);
                 }
             )
@@ -195,19 +201,12 @@ int main(int argc, char *argv[]) {
     auto eventStreamObservable = sepia::make_eventStreamObservable(
         "/Users/Bob/Desktop/recording.es",
         sepia::make_split(
-            [
-                firstTimestamp,
-                firstTimestampSet,
-                frameIndex,
-                changeDetectionDisplay,
-                logarithmicDisplay,
-                frameGenerator
-            ](sepia::ChangeDetection changeDetection) mutable -> void {
+            [&](sepia::DvsEvent dvsEvent) -> void {
                 if (!firstTimestampSet) {
                     firstTimestampSet = true;
                     firstTimestamp = changeDetection.timestamp;
                 }
-                if (changeDetection.timestamp - firstTimestamp >= 20000 * frameIndex) {
+                if (dvsEvent.timestamp - firstTimestamp >= 20000 * frameIndex) {
                     frameGenerator->saveFrameTo(std::string("/Users/Bob/Desktop/frames/") + std::to_string(frameIndex) + ".png");
                     const auto discards = logarithmicDisplay->discards();
                     std::cout << "Frame " << frameIndex << ": black discard: " << discards.x() << ", " << "whiteDiscard: " << discards.y() << std::endl;
@@ -219,7 +218,7 @@ int main(int argc, char *argv[]) {
                 [](sepia::ThresholdCrossing secondThresholdCrossing, uint64_t timeDelta) -> ExposureMeasurement {
                     return ExposureMeasurement{secondThresholdCrossing.x, secondThresholdCrossing.y, timeDelta};
                 },
-                [logarithmicDisplay](ExposureMeasurement exposureMeasurement) -> void {
+                [&](ExposureMeasurement exposureMeasurement) -> void {
                     logarithmicDisplay->push(exposureMeasurement);
                 }
             )
