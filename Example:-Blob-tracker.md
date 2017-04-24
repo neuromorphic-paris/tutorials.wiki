@@ -187,7 +187,7 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-The *premake4.lua* file must import the following Chameleon component:
+The *premake4.lua* file must import the following Chameleon components:
 
 ```lua
 local mocFiles = { -- must contain Chameleon components paths
