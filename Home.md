@@ -21,4 +21,5 @@ The following pages describe example projects which focus on specific applicatio
 See also:
 - [[Premake workflows]] describes application development workflows that use either a generic code editor and the `make` command or an IDE.
 - [[boilerplate]] is a simple project meant as a starting point to develop your own application.
+- [[Program architecture]] illustrates the thread management of a Sepia - Tarsier - Chameleon application.
 - [[Example: Graphics with SDL (instead of Qt)]]
