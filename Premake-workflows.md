@@ -81,7 +81,7 @@ Since Qt's version varies over time and from an operating system to another, you
 
 __Debian 8__
 
-*premake4.lua*, lines 18, 19 and 20
+*premake4.lua*, lines 19, 20 and 21
 ```lua
 local mocCommand = '/usr/lib/x86_64-linux-gnu/qt5/bin/moc' -- must point to the moc executable
 local qtIncludeDirectory = '/usr/include/x86_64-linux-gnu/qt5' -- must point to the directory containing Qt's headers
@@ -90,7 +90,7 @@ local qtLibDirectory = '/usr/lib/x86_64-linux-gnu' -- must point to the director
 
 __macOS Sierra with Homebrew's Qt__
 
-*premake4.lua*, lines 18, 19 and 20
+*premake4.lua*, lines 19, 20 and 21
 ```lua
 local mocCommand = '/usr/local/Cellar/qt5/5.8.0_2/bin/moc' -- must point to the moc executable
 local qtIncludeDirectory = '/usr/local/Cellar/qt5/5.8.0_2/include' -- must point to the directory containing Qt's headers
