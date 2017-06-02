@@ -92,9 +92,9 @@ __macOS Sierra with Homebrew's Qt__
 
 *premake4.lua*, lines 19, 20 and 21
 ```lua
-local mocCommand = '/usr/local/Cellar/qt5/5.8.0_2/bin/moc' -- must point to the moc executable
-local qtIncludeDirectory = '/usr/local/Cellar/qt5/5.8.0_2/include' -- must point to the directory containing Qt's headers
-local qtLibDirectory = '/usr/local/Cellar/qt5/5.8.0_2/lib' -- must point to the directory containing Qt's dynamic libraries
+local mocCommand = '/usr/local/Cellar/qt5/5.9.0/bin/moc' -- must point to the moc executable
+local qtIncludeDirectory = '/usr/local/Cellar/qt5/5.9.0/include' -- must point to the directory containing Qt's headers
+local qtLibDirectory = '/usr/local/Cellar/qt5/5.9.0/lib' -- must point to the directory containing Qt's dynamic libraries
 ```
 
 ### Generic code editor + make
