@@ -7,6 +7,7 @@ The three following tutorials provide a general introduction for building Event 
 1. [[Create an event stream printer|1. Create an event stream printer]]
 2. [[Create an event stream counter|2. Create an event stream counter]]
 3. [[Create an event stream viewer|3. Create an event stream viewer]]
+4. [[Connect an ATIS camera|4. Connect an ATIS camera]]
 
 For specific user guides and documentation, refer to the libraries' wikis:
 -  [Sepia's wiki](https://github.com/neuromorphic-paris/sepia/wiki)
