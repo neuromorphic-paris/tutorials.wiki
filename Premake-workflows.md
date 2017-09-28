@@ -88,13 +88,13 @@ local qtIncludeDirectory = '/usr/include/x86_64-linux-gnu/qt5' -- must point to 
 local qtLibDirectory = '/usr/lib/x86_64-linux-gnu' -- must point to the directory containing Qt's dynamic libraries
 ```
 
-__macOS Sierra with Homebrew's Qt__
+__macOS High Sierra with Homebrew's Qt__
 
 *premake4.lua*, lines 19, 20 and 21
 ```lua
-local mocCommand = '/usr/local/Cellar/qt5/5.9.0/bin/moc' -- must point to the moc executable
-local qtIncludeDirectory = '/usr/local/Cellar/qt5/5.9.0/include' -- must point to the directory containing Qt's headers
-local qtLibDirectory = '/usr/local/Cellar/qt5/5.9.0/lib' -- must point to the directory containing Qt's dynamic libraries
+local mocCommand = '/usr/local/opt/qt/bin/moc' -- must point to the moc executable
+local qtIncludeDirectory = '/usr/local/opt/qt/include' -- must point to the directory containing Qt's headers
+local qtLibDirectory = '/usr/local/opt/qt/lib' -- must point to the directory containing Qt's dynamic libraries
 ```
 
 ### Generic code editor + make
