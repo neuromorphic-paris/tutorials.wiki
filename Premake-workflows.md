@@ -1,4 +1,4 @@
-Premake makes it possible for developers to work on the same project with different toolchains. This page provides workflow examples to develop c++ code using a generic code editor (Gedit, Sublime Text, Atom...) and make or an Integrated Development Environment (Code::blocks, CodeLite, Xcode, Visual Studio...). It assumes that you use the following *premake4.lua* file:
+Premake makes it possible for developers to work on the same project with different toolchains. This page provides workflow examples to develop c++ code using a generic code editor (Gedit, Sublime Text, Atom...) and `make` or an Integrated Development Environment (Code::blocks, CodeLite, Xcode, Visual Studio...). It assumes that you use the following *premake4.lua* file:
 
 ```lua
 solution 'eventStreamViewer'
