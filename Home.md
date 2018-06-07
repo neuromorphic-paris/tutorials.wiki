@@ -17,9 +17,9 @@ For specific user guides and documentation, refer to the libraries' wikis:
 The following pages describe example projects which focus on specific applications:
 - [[blob tracker]]
 - [[events to frames]]
+- [[live camera]]
 - [[live tweaking]]
 - [[optical flow]]
-- [[use a live camera]]
 
 See also:
 - [[premake workflows]] describes application development workflows that use either a generic code editor and the `make` command or an IDE.
