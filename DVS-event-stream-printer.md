@@ -162,7 +162,7 @@ premake4 gmake
 cd build
 make
 ```
-Then, run the code with:
+To execute the program, run:
 ```
 cd release
 ./dvs_event_stream_printer
@@ -206,7 +206,7 @@ To compile the code, run from the *dvs_event_stream_printer/build* directory:
 ```sh
 make
 ```
-Since no files were added to the project, running `premake4 gmake` again is not required. Run the code with:
+Since no files were added to the project, running `premake4 gmake` again is not required. To execute the program, run:
 ```sh
 release/dvs_event_stream_printer
 ```
