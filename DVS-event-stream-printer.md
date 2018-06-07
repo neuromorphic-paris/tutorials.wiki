@@ -31,7 +31,7 @@ Open a terminal and run:
 ```sh
 brew install premake4 # cross-platform build configuration
 ```
-If [Homebrew](https://brew.sh) is not installed yet, run first:
+If you do not have [Homebrew](https://brew.sh) yet, run first:
 ```sh
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
