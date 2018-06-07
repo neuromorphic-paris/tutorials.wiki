@@ -71,7 +71,7 @@ git submodule add https://github.com/neuromorphic-paris/sepia.git
 git submodule update --init --recursive
 ```
 
-Write the following content to the *dvs_event_stream_printer/premake4.lua*:
+Write the following content to *dvs_event_stream_printer/premake4.lua*:
 ```lua
 solution 'dvs_event_stream_printer'
     configurations {'release', 'debug'}
@@ -96,7 +96,7 @@ solution 'dvs_event_stream_printer'
 ```
 You can find details on premake's role in [[premake workflows]].
 
-The first tutorial's goal is to write an application which reads an Event Stream file, prints `+` for light increase (ON) events and `-` for light decrease (OFF) events. First, we will create the event handling function, which will be responsible for printing. Write the following content in *dvs_event_stream_printer/source/dvs_event_stream_printer.cpp*:
+The first tutorial's goal is to write an application which reads an Event Stream file, prints `+` for light increase (ON) events and `-` for light decrease (OFF) events. First, we will create the event handling function, which will be responsible for printing. Write the following content to *dvs_event_stream_printer/source/dvs_event_stream_printer.cpp*:
 ```cpp
 #include "../third_party/sepia/source/sepia.hpp" // include the Sepia library
 #include <iostream> // required to use std::cout for printing 
@@ -132,48 +132,41 @@ namespace sepia {
 }
 ```
 
-
-
-
-The Sepia library contains a function called `make_eventStreamObservable`, which expects three parameters : the filename of an Event Stream file and two functions (`handleEvent` and `handleException`). This function will initialize an Event Stream file reader, and will start calling your callbacks with respect to the events contained in the file. It returns a `sepia::EventStreamObservable` object that will close the Event Stream file as soon as it goes out of scope. Therefore, you need to store the resulting object in a variable, even if you do not intend to explicitly use it again. Moreover, you need to prevent the main program from exiting. To do so, we will end it with an infinite loop (this is dirty and resource consuming, but actually very important for graphical applications, which are described in the next tutorials). The name *observable* comes from the [observer pattern](https://en.wikipedia.org/wiki/Observer_pattern).
-
-The *main.cpp* file now contains:
-
+The Sepia library provides the `sepia::join_observable<sepia::type::dvs>` which reads an Event Stream file and calls the provided callback function for each event. The name *observable* comes from the [observer pattern](https://en.wikipedia.org/wiki/Observer_pattern). The function takes two arguments: the path to the Event Stream file and a callback function. You can use the example file provided by Sepia's dependency located at *dvs_event_stream_printer/third_party/sepia/third_party/examples/dvs.es*. Write the following content to *dvs_event_stream_printer/source/dvs_event_stream_printer.cpp*:
 ```cpp
-#include <sepia.hpp>
+#include "../third_party/sepia/source/sepia.hpp" // include the Sepia library
+#include <iostream> // required to use std::cout for printing 
 
-#include <iostream>
-
-/// handleEvent is an event callback for an event stream observable.
-void handleEvent(sepia::AtisEvent atisEvent) {
-    if (atisEvent.isThresholdCrossing) {
-        std::cout << "|";
+/// handle_event is an event callback for a DVS Event Stream observable.
+void handle_event(sepia::dvs_event dvs_event) {
+    if (dvs_event.is_increase) {
+        std::cout << "+";
     } else {
         std::cout << "-";
     }
     std::cout.flush();
 }
 
-/// handleException does nothing.
-void handleException(std::exception_ptr) {}
-
-int main() {
-    auto atisEventStreamObservable = sepia::make_atisEventStreamObservable(
-        "/Users/Bob/Desktop/recording.es", 
-        handleEvent, 
-        handleException
-    );
-
-    for (;;) {}   
-
+int main(int argc, char* argv[]) {
+    // create the event handling pipeline
+    sepia::join_observable<sepia::type::dvs>(
+        "../../third_party/sepia/third_party/examples/dvs.es", 
+        handle_event);
     return 0;
 }
 ```
- 
-`for (;;)` is equivalent to `while(true)`. `"/Users/Bob/Desktop/recording.es"` must be replaced with the path to an Event Stream file on your computer. There is an example Event Stream file provided with the sepia library, with the path `test/sepiaAtisTest.es` relatively to the `sepia` folder.
 
-A variable declaration in c++ requires a type. If the type can easily be deduced from the right-hand part of the `=` sign, it is possible to use the keyword `auto` instead of having to manually specify the type. This is shorter, easier to read, and exactly equivalent in terms of performance, as the type is evaluated during compilation. The type returned by `sepia::make_atisEventStreamObservable` is `std::unique_ptr<sepia::EventStreamObservable>`.
+To compile the code, run from the *dvs_event_stream_printer* directory:
+```sh
+premake4 gmake
+cd build
+make
+```
+Then, run the code with:
+```
+cd release
+./dvs_event_stream_printer
+``` 
 
-Compile this new version with the `make` command or your IDE. You do not need to run the `premake4` command again since no new file was added to the project.
 
-Congratulations! You are done with the most tiresome part of the tutorials, and ready for [[Create an event stream counter|2. Create an event stream counter]].
+Congratulations! You completed the first tutorial, and are ready for [[create an event stream counter|2. create an event stream counter]].
