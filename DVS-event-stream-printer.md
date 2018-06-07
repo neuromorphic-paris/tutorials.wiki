@@ -53,58 +53,71 @@ The Sepia, Tarsier and Chameleon libraries start with the idea that events are b
 
 ## the code
 
-First, let's create the directory structure for our code project. Create an empty directory wherever you want, called whatever you like. It will be referred to as *dvs_event_stream_printer* in this tutorial. Then, create empty files and directories to match the following tree: 
+First, we will create the directory structure for the code project. Create an empty directory wherever you want, called whatever you like. It will be referred to as *dvs_event_stream_printer* in this tutorial. Then, create empty files and directories to match the following tree: 
 ```
-eventStreamPrinter
-├── premake4.lua
-└── source
-    └── main.cpp
+dvs_event_stream_printer
+├── source
+|   └── dvs_event_stream_printer.cpp
+├── third_party
+└── premake4.lua
 ```
+*third_party* is a directory, whereas *dvs_event_stream_printer.cpp* and *premake4.lua* are files.
 
-
-
-One could write a function such as:
-
-
-
+The first tutorial uses only the Sepia library. To install its latest version as a local dependency, open a terminal, go to the *dvs_event_stream_printer* directory and run:
 ```sh
-git clone https://github.com/neuromorphic-paris/sepia.git
-cd sepia && premake4 install && cd ..
-git clone https://github.com/neuromorphic-paris/tarsier.git
-cd tarsier && premake4 install && cd ..
-git clone https://github.com/neuromorphic-paris/chameleon.git
-cd chameleon && premake4 install && cd ..
+git init
+cd third_party
+git submodule add https://github.com/neuromorphic-paris/sepia.git
+git submodule update --init --recursive
 ```
 
-The library files are installed in */usr/local/include*. No compilation is required so far, as the libraries are header-only. 
+Write the following content to the *dvs_event_stream_printer/premake4.lua*:
+```lua
+solution 'dvs_event_stream_printer'
+    configurations {'release', 'debug'}
+    location 'build'
+    project 'dvs_event_stream_printer'
+        kind 'ConsoleApp'
+        language 'C++'
+        location 'build'
+        files {'source/*.cpp'}
+        buildoptions {'-std=c++11'}
+        linkoptions {'-std=c++11'}
+        configuration 'release'
+            targetdir 'build/release'
+            defines {'NDEBUG'}
+            flags {'OptimizeSpeed'}
+        configuration 'debug'
+            targetdir 'build/debug'
+            defines {'DEBUG'}
+            flags {'Symbols'}
+        configuration 'linux'
+            links {'pthread'}
+```
+You can find details on premake's role in [[premake workflows]].
 
-To uninstall a library, run `premake4 uninstall` from its directory.
-
-## You do not choose the events. The events choose you
-
-The Sepia, Tarsier and Chameleon libraries are built around the idea that events are best represented as function calls. The developer only needs to write a function that describes what should be done when something happens - when an event is produced. This mechanism is known as [callback](https://en.wikipedia.org/wiki/Callback_(computer_programming)). One could write a function such as:
-
+The first tutorial's goal is to write an application which reads an Event Stream file, prints `+` for light increase (ON) events and `-` for light decrease (OFF) events. First, we will create the event handling function, which will be responsible for printing. Write the following content in *dvs_event_stream_printer/source/dvs_event_stream_printer.cpp*:
 ```cpp
-void f(/*the event parameters*/) {
-   // do something really cool with the event parameters
+#include "../third_party/sepia/source/sepia.hpp" // include the Sepia library
+#include <iostream> // required to use std::cout for printing 
+
+/// handle_event is an event callback for an Event Stream observable.
+void handle_event(sepia::dvs_event dvs_event) {
+    if (dvs_event.is_increase) {
+        std::cout << "+";
+    } else {
+        std::cout << "-";
+    }
+    std::cout.flush();
 }
 ```
-
-The library will take this function as parameter and call it whenever an event happens. This approach conveys the idea that event-based algorithm are passive, and event-triggered.
-
-The event parameters could be given as distinct function parameters, such as `f(x, y, timestamp)`. However, adding an event parameter would then imply modifying every function, which is painful. Therefore, Sepia packs the event parameters in a single structure called `sepia::AtisEvent` (which is probably a bad name, as it represents the event parameters, the event being the function call). A function passed to Sepia must have the structure:
-
+`handle_event` takes a single parameter - a `sepia::dvs_event` object - and returns nothing. This is the signature expected by Sepia. `sepia::dvs_event` has the following definition:
 ```cpp
-void f(sepia::AtisEvent atisEvent) {
-   // do something really cool with event
-}
-```
-
-The `sepia::AtisEvent` structure has the following fields:
-
-```cpp
-    /// AtisEvent represents the parameters of a change detection or an exposure measurement.
-    struct AtisEvent {
+namespace sepia {
+    struct dvs_event {
+    
+        /// t represents the event's timestamp.
+        uint64_t t;
 
         /// x represents the coordinate of the event on the sensor grid alongside the horizontal axis.
         /// x is 0 on the left, and increases from left to right.
@@ -114,102 +127,14 @@ The `sepia::AtisEvent` structure has the following fields:
         /// y is 0 on the bottom, and increases from bottom to top.
         uint16_t y;
 
-        /// timestamp represents the event's timestamp.
-        int64_t timestamp;
-
-        /// isThresholdCrossing is false if the event is a change detection, and true if it is a threshold crossing
-        bool isThresholdCrossing;
-
-        /// change detection: polarity is false if the light is decreasing.
-        /// exposure measurement: polarity is false for a first threshold crossing.
-        bool polarity;
-    };
-```
-
-Sepia provides tools to read and write events to files using the [Event Stream](https://github.com/neuromorphic-paris/eventStream) convention.
-
-## Hello, events!
-
-At last, let us develop a first application. Create a new folder *eventStreamPrinter* to hold your project, with the following structure:
-
-```
-eventStreamPrinter
-├── premake4.lua
-└── source
-    └── main.cpp
-```
-
-*premake4.lua* describes the project's build process. See [[Premake workflows]] for details on this file's role. For now, write the following content to the *premake4.lua* file:
-
-```lua
-solution 'eventStreamPrinter'
-    configurations {'Release', 'Debug'}
-    location 'build'
-
-    project 'eventStreamPrinter'
-
-        -- General settings
-        kind 'ConsoleApp'
-        language 'C++'
-        location 'build'
-        files {'source/**.hpp', 'source/**.cpp'}
-
-        -- Declare the configurations
-        configuration 'Release'
-            targetdir 'build/Release'
-            defines {'NDEBUG'}
-            flags {'OptimizeSpeed'}
-        configuration 'Debug'
-            targetdir 'build/Debug'
-            defines {'DEBUG'}
-            flags {'Symbols'}
-
-        -- Linux specific settings
-        configuration 'linux'
-            buildoptions {'-std=c++11'}
-            linkoptions {'-std=c++11'}
-            includedirs {'/usr/local/include'}
-            links {'pthread'}
-
-        -- Mac OS X specific settings
-        configuration 'macosx'
-            buildoptions {'-std=c++11', '-stdlib=libc++'}
-            linkoptions {'-std=c++11', '-stdlib=libc++'}
-            includedirs {'/usr/local/include'}
-```
-
-We are now going to write the function that will be called when an event is generated. First, add `#include <sepia.hpp>` at the beginning of the *main.cpp* file. Then, before the main function, add a function called `handleEvent` that will print a dash if the event is a change detection, and a vertical pipe if it is an exposure measurement. 
-
-We also need a callback function for exceptions. Exceptions are generated by the library when the event stream is interrupted: end of file reached if the events' source is a file, camera disconnected if it is a camera... They can be used to display a nice message to the user. For this tutorial, we will just ignore the exception. Therefore, create a function called `handleException` that does nothing. It takes a `std::exception_ptr` object as parameter.
-
-The *main.cpp* file now contains:
-
-```cpp
-#include <sepia.hpp>
-
-#include <iostream>
-
-/// handleEvent is an event callback for an event stream observable.
-void handleEvent(sepia::Event event) {
-    if (event.isThresholdCrossing) {
-        std::cout << "|";
-    } else {
-        std::cout << "-";
+        /// is_increase is false if the light is decreasing.
+        bool is_increase;
     }
-    std::cout.flush();
-}
-
-/// handleException does nothing.
-void handleException(std::exception_ptr) {}
-
-int main() {
-    return 0;
 }
 ```
 
-`std::cout` is an improved version of `printf`. Details on why it is better are given [here](https://isocpp.org/wiki/faq/input-output#iostream-vs-stdio). The print mechanism is buffered to improve performance, but the display can be forced with `std::cout.flush` (without it, the characters would be printed as bursts of hundreds of elements).
 
-In order to compile the application, go to the *eventStreamPrinter* directory and run `premake gmake`. This command generates a *build* directory and [GNU Make](https://www.gnu.org/software/make/) compatible makefile. If you'd rather use an IDE, run `premake4 codeblocks` or `premake4 xcode3` to generate an IDE project file instead. Compiling with `make` or your IDE generates the executable file *build/Debug/eventStreamPrinter* or *build/Release/eventStreamPrinter* relatively to the *eventStreamPrinter* folder. Note that our application does nothing so far.
+
 
 The Sepia library contains a function called `make_eventStreamObservable`, which expects three parameters : the filename of an Event Stream file and two functions (`handleEvent` and `handleException`). This function will initialize an Event Stream file reader, and will start calling your callbacks with respect to the events contained in the file. It returns a `sepia::EventStreamObservable` object that will close the Event Stream file as soon as it goes out of scope. Therefore, you need to store the resulting object in a variable, even if you do not intend to explicitly use it again. Moreover, you need to prevent the main program from exiting. To do so, we will end it with an infinite loop (this is dirty and resource consuming, but actually very important for graphical applications, which are described in the next tutorials). The name *observable* comes from the [observer pattern](https://en.wikipedia.org/wiki/Observer_pattern).
 
