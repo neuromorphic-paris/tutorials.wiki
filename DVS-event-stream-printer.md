@@ -1,45 +1,53 @@
-**Goal:** Setup a development environment and develop a simple application to print the contents of an Event Stream file.
+__Goal:__ Setup a development environment and develop a simple application to print the contents of an Event Stream file.
 
-**Duration:** 30 minutes.
+__Duration:__ 30 minutes.
 
-**Prerequisites:**
+__Prerequisites:__
   - Basic notions in bash
-  - Basic notions in c++
+  - Basic notions in C++
 
 ---
 
-## Steps
+## steps
 
-1. [Install the libraries](#install-the-libraries)
-2. [You do not choose the events. The events choose you](#you-do-not-choose-the-events-the-events-choose-you)
-3. [Hello, events!](#hello-events)
+1. [prerequisites](#prerequisites)
+2. [philosophy](#philosophy)
+3. [the code](#the-code)
 
-## Install the libraries
+## prerequisites
 
-The development environment presented on these tutorials relies on three libraries:
-- [Sepia](https://github.com/neuromorphic-paris/sepia) is used to read and write Event Stream files.
+### Debian / Ubuntu
+
+Open a terminal and run:
+```sh
+sudo apt install build-essential # C++ compiler
+sudo apt install git # version management
+sudo apt install premake4 # cross-platform build configuration
+```
+
+### macOS
+
+Open a terminal and run:
+```sh
+brew install premake4 # cross-platform build configuration
+```
+If [Homebrew](https://brew.sh) is not installed yet, run first:
+```sh
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+### Windows
+
+
+
+
+The tutorials provided by this repository rely on three libraries:
+- [Sepia](https://github.com/neuromorphic-paris/sepia) is used to read and write [Event Stream](https://github.com/neuromorphic-paris/event_stream) files.
 - [Tarsier](https://github.com/neuromorphic-paris/tarsier) provides algorithms to manipulate the events.
 - [Chameleon](https://github.com/neuromorphic-paris/chameleon) helps create efficient displays.
 
-The ongoing tutorial will only use Sepia. However, it is recommended to install all the libraries, which are required for the next tutorials.
 
-First, install [Premake 4.x](https://github.com/premake/premake-4.x) (x ≥ 3), which is a utility to ease the install process. Follow these steps:
-  - __Debian / Ubuntu__: Open a terminal and execute the command `sudo apt-get install premake4`.
-  - __Fedora__: Open a terminal and execute the command `sudo dnf install premake`. Then, run <br />
-  `echo '/usr/local/lib' | sudo tee /etc/ld.so.conf.d/neuromorphic-paris.conf > /dev/null`.
-  - __OS X__: Open a terminal and execute the command `brew install premake`. If the command is not found, you need to install Homebrew first with the command `ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`.
-
-Then, install [Qt 5.x](http://www.qt.io) (x ≥ 3), which is a framework to create user interfaces. Only the Chameleon library depends on it. Follow these steps:
-  - __Debian / Ubuntu__: Open a terminal and execute the command `sudo apt-get install qtbase5-dev qtdeclarative5-dev`.
-  - __Fedora__: Open a terminal and execute the command `sudo dnf install qt5-qtbase-devel qt5-qtdeclarative-devel`.
-  - __OS X__: Open a terminal and execute the command `brew install qt5`.
-
-For __Linux__ users, you need to correct the `/usr/local` folder's default permissions by running: 
-```sh
-sudo chown -R `whoami` /usr/local
-```
-
-For __Debian__ users, the default installation does not include git nor a c++ compiler, which can be installed with the command `sudo apt-get install git build-essential`.
+The __Debian__ distribution does not provide [git](https://git-scm.com) nor a C++ compiler. Both can be installed with the command `sudo apt install git build-essential`.
 
 Finally, install the libraries. First, create a directory to hold the libraries' source code. If you only intent to use these libraries, you may delete this folder once the installation is finished. Go to the directory you created and run from a terminal: 
 
