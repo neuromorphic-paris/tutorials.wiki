@@ -148,7 +148,6 @@ void handle_event(sepia::dvs_event dvs_event) {
 }
 
 int main(int argc, char* argv[]) {
-    // create the event handling pipeline
     sepia::join_observable<sepia::type::dvs>(
         sepia::filename_to_ifstream("../../third_party/sepia/third_party/examples/dvs.es"), 
         handle_event);
@@ -195,10 +194,7 @@ void handle_event(sepia::dvs_event dvs_event) {
 }
 
 int main(int argc, char* argv[]) {
-    // create the event handling pipeline
-    sepia::join_observable<sepia::type::dvs>(
-        sepia::filename_to_ifstream(filename),
-        handle_event);
+    sepia::join_observable<sepia::type::dvs>(sepia::filename_to_ifstream(filename), handle_event);
     return 0;
 }
 ```
