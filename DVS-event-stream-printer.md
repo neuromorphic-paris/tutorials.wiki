@@ -211,4 +211,4 @@ Since no files were added to the project, running `premake4 gmake` again is not 
 release/dvs_event_stream_printer
 ```
 
-Congratulations! You completed the first tutorial, and are ready for [[create an event stream counter|2. create an event stream counter]].
+Congratulations! You completed the first tutorial, and are ready to [[create an event stream counter|2. create an event stream counter]].
