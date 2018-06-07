@@ -115,7 +115,6 @@ void handle_event(sepia::dvs_event dvs_event) {
 ```cpp
 namespace sepia {
     struct dvs_event {
-    
         /// t represents the event's timestamp.
         uint64_t t;
 
