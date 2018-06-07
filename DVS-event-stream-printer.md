@@ -38,18 +38,34 @@ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/
 
 ### Windows
 
+TBA
 
-
+## philosophy
 
 The tutorials provided by this repository rely on three libraries:
 - [Sepia](https://github.com/neuromorphic-paris/sepia) is used to read and write [Event Stream](https://github.com/neuromorphic-paris/event_stream) files.
 - [Tarsier](https://github.com/neuromorphic-paris/tarsier) provides algorithms to manipulate the events.
 - [Chameleon](https://github.com/neuromorphic-paris/chameleon) helps create efficient displays.
 
+These libraries are header-only: their headers contain the entire source code, hence no linking to pre-compiled binaries is required. The steps presented in the tutorials result in local installations: each code project contains its own copy of the libraries. Hence, different code projects can easily use different libraries versions on the same machine. Moreover, a project can be shared with other machines simply by zipping and sending the directory.
 
-The __Debian__ distribution does not provide [git](https://git-scm.com) nor a C++ compiler. Both can be installed with the command `sudo apt install git build-essential`.
+The Sepia, Tarsier and Chameleon libraries start with the idea that events are best represented as function calls. Whenever something happens, aka an event, a user-provided function is called with the event's parameters. This mechanism is known as [callback](https://en.wikipedia.org/wiki/Callback_(computer_programming)). This approach conveys the idea that event-based algorithm are passive, and event-triggered.
 
-Finally, install the libraries. First, create a directory to hold the libraries' source code. If you only intent to use these libraries, you may delete this folder once the installation is finished. Go to the directory you created and run from a terminal: 
+## the code
+
+First, let's create the directory structure for our code project. Create an empty directory wherever you want, called whatever you like. It will be referred to as *dvs_event_stream_printer* in this tutorial. Then, create empty files and directories to match the following tree: 
+```
+eventStreamPrinter
+├── premake4.lua
+└── source
+    └── main.cpp
+```
+
+
+
+One could write a function such as:
+
+
 
 ```sh
 git clone https://github.com/neuromorphic-paris/sepia.git
