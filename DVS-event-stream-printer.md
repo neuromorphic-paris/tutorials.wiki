@@ -132,7 +132,7 @@ namespace sepia {
 }
 ```
 
-The Sepia library provides the `sepia::join_observable<sepia::type::dvs>` which reads an Event Stream file and calls the provided callback function for each event. The name *observable* comes from the [observer pattern](https://en.wikipedia.org/wiki/Observer_pattern). The function takes two arguments: the path to the Event Stream file and a callback function. You can use the example file provided by Sepia's dependency located at *dvs_event_stream_printer/third_party/sepia/third_party/examples/dvs.es*. Write the following content to *dvs_event_stream_printer/source/dvs_event_stream_printer.cpp*:
+The Sepia library provides the `sepia::join_observable<sepia::type::dvs>` which reads an Event Stream file and calls the provided callback function for each event. The name *observable* comes from the [observer pattern](https://en.wikipedia.org/wiki/Observer_pattern). The function takes two arguments: an input stream and a callback function. You can use the example file provided by Sepia's dependency located at *dvs_event_stream_printer/third_party/sepia/third_party/examples/dvs.es*, and use `sepia::filename_to_ifstream` to create a stream from the filename. Write the following content to *dvs_event_stream_printer/source/dvs_event_stream_printer.cpp*:
 ```cpp
 #include "../third_party/sepia/source/sepia.hpp"
 #include <iostream>
@@ -150,7 +150,7 @@ void handle_event(sepia::dvs_event dvs_event) {
 int main(int argc, char* argv[]) {
     // create the event handling pipeline
     sepia::join_observable<sepia::type::dvs>(
-        "../../third_party/sepia/third_party/examples/dvs.es", 
+        sepia::filename_to_ifstream("../../third_party/sepia/third_party/examples/dvs.es"), 
         handle_event);
     return 0;
 }
@@ -197,7 +197,7 @@ void handle_event(sepia::dvs_event dvs_event) {
 int main(int argc, char* argv[]) {
     // create the event handling pipeline
     sepia::join_observable<sepia::type::dvs>(
-        "../../third_party/sepia/third_party/examples/dvs.es", 
+        sepia::filename_to_ifstream(filename),
         handle_event);
     return 0;
 }
