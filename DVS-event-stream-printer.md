@@ -134,8 +134,8 @@ namespace sepia {
 
 The Sepia library provides the `sepia::join_observable<sepia::type::dvs>` which reads an Event Stream file and calls the provided callback function for each event. The name *observable* comes from the [observer pattern](https://en.wikipedia.org/wiki/Observer_pattern). The function takes two arguments: the path to the Event Stream file and a callback function. You can use the example file provided by Sepia's dependency located at *dvs_event_stream_printer/third_party/sepia/third_party/examples/dvs.es*. Write the following content to *dvs_event_stream_printer/source/dvs_event_stream_printer.cpp*:
 ```cpp
-#include "../third_party/sepia/source/sepia.hpp" // include the Sepia library
-#include <iostream> // required to use std::cout for printing 
+#include "../third_party/sepia/source/sepia.hpp"
+#include <iostream>
 
 /// handle_event is an event callback for a DVS Event Stream observable.
 void handle_event(sepia::dvs_event dvs_event) {
