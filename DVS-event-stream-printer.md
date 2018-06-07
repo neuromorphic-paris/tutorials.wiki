@@ -168,5 +168,47 @@ cd release
 ./dvs_event_stream_printer
 ``` 
 
+The filename given to `sepia::join_observable`, if not absolute, is resolved relatively to the current working directory. If you plan on calling the executable from various locations, it can quickly become tedious. Sepia provides [utilities](https://github.com/neuromorphic-paris/sepia/wiki/write-an-Event-Stream-to-a-file#write) to resolve filenames relatively to source files. Write the following content to *dvs_event_stream_printer/source/dvs_event_stream_printer.cpp*:
+```cpp
+#include "../third_party/sepia/source/sepia.hpp"
+#include <iostream>
+
+/// filename points to the Event Stream file to read.
+/// The use of the '__FILE__' macro and the 'sepia::dirname' and 'sepia::join' functions
+/// allows to resolve the path relatively to the source file, rather than to the compiled executable.
+const auto filename = sepia::join({sepia::dirname(sepia::dirname(__FILE__)),
+                                   "third_party",
+                                   "sepia",
+                                   "third_party",
+                                   "event_stream",
+                                   "examples",
+                                   "dvs.es"});
+
+/// handle_event is an event callback for a DVS Event Stream observable.
+void handle_event(sepia::dvs_event dvs_event) {
+    if (dvs_event.is_increase) {
+        std::cout << "+";
+    } else {
+        std::cout << "-";
+    }
+    std::cout.flush();
+}
+
+int main(int argc, char* argv[]) {
+    // create the event handling pipeline
+    sepia::join_observable<sepia::type::dvs>(
+        "../../third_party/sepia/third_party/examples/dvs.es", 
+        handle_event);
+    return 0;
+}
+```
+To compile the code, run from the *dvs_event_stream_printer/build* directory:
+```sh
+make
+```
+Since no files were added to the project, running `premake4 gmake` again is not required. Run the code with:
+```sh
+release/dvs_event_stream_printer
+```
 
 Congratulations! You completed the first tutorial, and are ready for [[create an event stream counter|2. create an event stream counter]].
