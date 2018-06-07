@@ -1,8 +1,8 @@
 This wiki is a git repository on its own. Feel free to modify anything, as changes can be tracked or rolled back as required.
 
-The files associated with each tutorial are stored in the repository. 
+The files associated with each tutorial are stored in the repository.
 
-The three following tutorials provide a general introduction for building Event Stream applications. Notably, the first tutorial helps you install the libraries and set up a development environment.
+The four following tutorials provide a general introduction for building Event Stream applications. Notably, the first tutorial helps you install the libraries and set up a development environment.
 
 1. [[DVS event stream printer|1. DVS event stream printer]]
 2. [[DVS event stream counter|2. DVS event stream counter]]
