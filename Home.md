@@ -7,7 +7,7 @@ The four following tutorials provide a general introduction for building Event S
 1. [[DVS event stream printer|1. DVS event stream printer]]
 2. [[DVS event stream counter|2. DVS event stream counter]]
 3. [[flow averager|3. flow averager]]
-4. [[ATIS event stream viewer | 3. ATIS event stream viewer]]
+4. [[ATIS event stream viewer | 4. ATIS event stream viewer]]
 
 For specific user guides and documentation, refer to the libraries' wikis:
 -  [Sepia's wiki](https://github.com/neuromorphic-paris/sepia/wiki)
