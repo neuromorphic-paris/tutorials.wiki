@@ -2,8 +2,7 @@ This wiki is a git repository on its own. Feel free to modify anything, as chang
 
 The files associated with each tutorial are stored in the repository.
 
-The four following tutorials provide a general introduction for building Event Stream applications. Notably, the first tutorial helps you install the libraries and set up a development environment.
-
+The four following tutorials provide a general introduction for building Event Stream applications:
 1. [[DVS event stream printer|1. DVS event stream printer]]
 2. [[DVS event stream counter|2. DVS event stream counter]]
 3. [[flow averager|3. flow averager]]
