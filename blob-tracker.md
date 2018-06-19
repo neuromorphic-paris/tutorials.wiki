@@ -1,6 +1,6 @@
 __example files:__ [examples/blob_tracker](../blob/master/examples/blob_tracker)
 
-You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies, or run:
+You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies as in the basics tutorials, or run:
 ```sh
 git clone https://github.com/neuromorphic-paris/tutorials
 cd tutorials/examples/blob_tracker
