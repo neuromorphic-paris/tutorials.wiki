@@ -13,13 +13,13 @@ For specific user guides and documentation, refer to the libraries' wikis:
 -  [Tarsier's wiki](https://github.com/neuromorphic-paris/tarsier/wiki)
 -  [Chameleon's wiki](https://github.com/neuromorphic-paris/chameleon/wiki)
 
-The following pages describe example projects which focus on specific applications:
+The following pages describe example projects with a focus on specific tasks:
 - [[blob tracker]]
 - [[events to frames]]
-- [[live camera]]
 - [[live tweaking]]
 - [[optical flow]]
 
 See also:
 - [[premake workflows]] describes application development workflows that use either a generic code editor and the `make` command or an IDE.
 - [[program architecture]] illustrates the thread management of a Sepia - Tarsier - Chameleon application.
+- [[live camera]] demonstrates the reading of events from a camera rather than a file.
