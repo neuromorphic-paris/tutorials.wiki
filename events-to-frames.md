@@ -7,6 +7,9 @@ cd tutorials/examples/events_to_frames
 git submodule update --init --recursive -- third_party/sepia
 git submodule update --init --recursive -- third_party/tarsier
 git submodule update --init --recursive -- third_party/chameleon
+premake4 gmake
+cd build
+make && release/events_to_frames
 ```
 
 Exporting event-based data as frames is useful for:
