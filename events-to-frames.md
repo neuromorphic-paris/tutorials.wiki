@@ -1,6 +1,6 @@
 __example files:__ [examples/events_to_frames](../blob/master/examples/events_to_frames)
 
-You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies, or run:
+You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies as in the basics tutorials, or run:
 ```sh
 git clone https://github.com/neuromorphic-paris/tutorials
 cd tutorials/examples/events_to_frames
