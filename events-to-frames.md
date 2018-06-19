@@ -1,4 +1,13 @@
-__example files:__ [examples/events_to_frames](../blob/master/examples/events_to_frames)
+__example files:__ [examples/live_tweaking](../blob/master/examples/events_to_frames)
+
+You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies, or run:
+```sh
+git clone https://github.com/neuromorphic-paris/tutorials
+cd tutorials/examples/events_to_frames
+git submodule update --init --recursive -- third_party/sepia
+git submodule update --init --recursive -- third_party/tarsier
+git submodule update --init --recursive -- third_party/chameleon
+```
 
 The events-to-frames example implements an EventStream file reader which saves screenshots of the screen as png images. This app also logs the black and white discards (used for tone-mapping) associated with each frame.
 
