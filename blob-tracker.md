@@ -4,7 +4,7 @@ It focuses on the following Tarsier handlers:
 - [replicate](https://github.com/neuromorphic-paris/tarsier/wiki/replicate)
 - [track_blob](https://github.com/neuromorphic-paris/tarsier/wiki/track_blob)
 
-It also uses the [BlobDisplay](https://github.com/neuromorphic-paris/chameleon/wiki/blobDisplay) from the Chameleon library.
+It also uses the [blob_display](https://github.com/neuromorphic-paris/chameleon/wiki/blob_display) from the Chameleon library.
 
 We aim at creating a change detection display with ellipses drawn on top to show the blob trackers. We are going to use two blob displays: one for the trackers on the visible layer, and one for the trackers on the hidden layer. The blob display must be shaped after the change detection display. We use the `onPaintAreaChanged` callback to change the blob display position and size whenever the change detection display is modified. The `Timer` must trigger both the change detection display and the blob display. The latter is triggered with the `update` function.
 
