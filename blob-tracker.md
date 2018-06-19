@@ -7,6 +7,9 @@ cd tutorials/examples/blob_tracker
 git submodule update --init --recursive -- third_party/sepia
 git submodule update --init --recursive -- third_party/tarsier
 git submodule update --init --recursive -- third_party/chameleon
+premake4 gmake
+cd build
+make && release/blob_tracker
 ```
 
 The Chameleon library's displays have two kinds of architectures : most of them provide shaders (programs for the GPU), but the [blob_display](https://github.com/neuromorphic-paris/chameleon/wiki/blob_display) uses the higher-level Qt API to draw polygons.
