@@ -21,3 +21,5 @@ The generated events must trigger two observables:
 - a lambda function to push the events to the DVS display
 
 The `tarsier::replicate`'s constructor takes an arbitrary number of observables as parameters. When it receives an event, it triggers all its observables, and provides them with a copy of the original event.
+
+Chameleon's shader-based displays internally use two areas: the *clear area* fills the component's width and height, with a changing shape factor, whereas the *paint area* fits the *clear area* while keeping the same shape factor as the display's *canvas size*. The blob display must overlay the *paint area*, hence its position, width and height must be updated when the *paint area* changes. This behavior is implemented with the `on_paint_area_changed` in the QML file.
