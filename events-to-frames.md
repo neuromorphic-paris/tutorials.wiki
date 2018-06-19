@@ -1,3 +1,5 @@
+__example files:__ [examples/events_to_frames](../blob/master/examples/events_to_frames)
+
 The events-to-frames example implements an EventStream file reader which saves screenshots of the screen as png images. This app also logs the black and white discards (used for tone-mapping) associated with each frame.
 
 It focuses on the [FrameGenerator](https://github.com/neuromorphic-paris/chameleon/wiki/FrameGenerator) from the Chameleon library, and uses the [Event Stream observable](https://github.com/neuromorphic-paris/sepia/wiki/sepia%3A%3AEventStreamObservable) from the Sepia library.
