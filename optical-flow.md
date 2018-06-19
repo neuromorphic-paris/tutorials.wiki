@@ -1,3 +1,15 @@
+__example files:__ [examples/live_tweaking](../blob/master/examples/optical_flow)
+
+You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies, or run:
+```sh
+git clone https://github.com/neuromorphic-paris/tutorials
+cd tutorials/examples/optical_flow
+git submodule update --init --recursive -- third_party/sepia
+git submodule update --init --recursive -- third_party/tarsier
+git submodule update --init --recursive -- third_party/chameleon
+```
+
+
 The Optical flow example implements an event flow computation and display.
 
 It focuses on the following Tarsier handlers:
