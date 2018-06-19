@@ -1,4 +1,4 @@
-__example files:__ [examples/live_tweaking](../blob/master/examples/optical_flow)
+__example files:__ [examples/optical_flow](../blob/master/examples/optical_flow)
 
 You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies as in the basics tutorials, or run:
 ```sh
