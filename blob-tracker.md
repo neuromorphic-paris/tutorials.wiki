@@ -1,5 +1,14 @@
 __example files:__ [examples/blob_tracker](../blob/master/examples/blob_tracker)
 
+You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies, or run:
+```sh
+git clone https://github.com/neuromorphic-paris/tutorials
+cd tutorials/examples/blob_tracker
+git submodule update --init --recursive -- third_party/sepia
+git submodule update --init --recursive -- third_party/tarsier
+git submodule update --init --recursive -- third_party/chameleon
+```
+
 The Chameleon library's displays have two kinds of architectures : most of them provide shaders (programs for the GPU), but the [blob_display](https://github.com/neuromorphic-paris/chameleon/wiki/blob_display) uses the higher-level Qt API to draw polygons.
 
 This example implements an object tracker based on Gaussian blobs. It can be used as an inspiration to implement an algorithm visualizer using primitives, such as points, lines or polygons.
