@@ -20,3 +20,5 @@ Exporting event-based data as frames is useful for:
 This example implements an ATIS Event Stream file reader which saves screenshots of the window as PNG images.
 
 `chameleon::frame_generator`, documented [here](https://github.com/neuromorphic-paris/chameleon/wiki/frame_generator), implements a synchronization mechanism between the thread calling its `save_frame_to` function and the display thread. The events pushed to any display before calling the `save_frame_to` function are guaranteed to update the display before the window screenshot is taken.
+
+It can be useful to automatically exit the Qt application when the Event Stream's end of file is reached. This example calls `app.quit()` in the `handle_exception` callback of the observable, prompting the application to exit when all the events have been handled. 
