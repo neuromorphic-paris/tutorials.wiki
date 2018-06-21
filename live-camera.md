@@ -1,59 +1,20 @@
-**Goal:** Use events streamed from an ATIS as input
+Most event-based cameras include the following components:
 
-**Duration:** 15 minutes.
+- an array of independent pixels captures and processes the signal analogically
+- an arbiter sequentializes the data produced by the array
+- a clock timestamps the events, so that non-deterministic processes (USB transfer, non-realtime computer...) do no alter the timing precision
+- data is transferred to a computer through a widespread interface (USB, WiFi...)
 
-**Prerequisites:**
-- An ATIS camera
-- Having completed [[Create an event stream viewer|3. Create an event stream viewer]]
+The protocol used to communicate through the interface differs from camera to camera, and sometimes relies on non-free third-party libraries (such as Opal Kelly Front Panel).
 
----
+The Sepia library is meant to be extended: a new repository must be created for each camera model, wrapping or reproducing the communication library implementing the model's protocol. This is meant to keep each library's dependencies to a minimum.
 
-## Steps
-1. Take [[Tutorial 3|3. Create an event stream viewer]] as a base
-1. Update premake.lua file to include library
-2. Update input handler to read from a camera rather than a file
-3. Compile, connect camera & run
+The Sepia library provides two structures to ease its extension:
+- [sepia::parameter](https://github.com/neuromorphic-paris/sepia/wiki/parameters) and its derived classes implement a JSON parser and validator. It can be used to read and validate a camera's configuration file (as an example, to set the biases).
+- [sepia::specialized_camera](https://github.com/neuromorphic-paris/sepia/wiki/specialized_camera) implements a thread-safe FIFO. It is useful to isolate the reading thread, which polls the camera and retrieve events, and the event handling thread.
 
-## Linking Opal Kelly's frontpanel library
+The following libraries extend Sepia:
+- [Opal Kelly ATIS Sepia](https://github.com/neuromorphic-paris/opal_kelly_atis_sepia)
+- [CCam ATIS Sepia](https://github.com/neuromorphic-paris/ccam_atis_sepia)
 
-Using this specific camera model needs linking to the closed source library. For this, edit the `premake4.lua` file:
-
-```lua
-...
--- Linux specific settings
-configuration 'linux'
-    buildoptions {'-std=c++11'}
-    linkoptions {'-std=c++11'}
-    includedirs {'/usr/local/include'}
-    links {'pthread', 'opalkellyfrontpanel'}
-...
-```
-## Use make_camera handler
-
-First of all import the necessary header in addition to the previous ones:
-```cpp
-#include <opalKellyAtisSepia.hpp>
-...
-```
-
-Instead of reading from a file using `make_atisEventStreamObservable`, we now want to read from an ATIS camera. Change
-
-```cpp
-...
-auto atisEventStreamObservable = sepia::make_atisEventStreamObservable(
-    "/Users/Bob/Desktop/recording.es",
-...
-```
-
-to
-
-```cpp
-...
-auto camera = opalKellyAtisSepia::make_camera(
-...
-```    
-and that's it!
-
-## Final step
-
-Rebuild the project, connect the camera and run the thing!
+Each library has a distinct install process. However, all provide a `camera` class which behaves like the `sepia::observable` class.
