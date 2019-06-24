@@ -18,6 +18,7 @@ The following pages describe example projects with a focus on specific tasks:
 - [[events to frames]]
 - [[live tweaking]]
 - [[optical flow]]
+- [[buffered wrapper]]
 
 See also:
 - [[premake workflows]] describes application development workflows that use either a generic code editor and the `make` command or an IDE.
