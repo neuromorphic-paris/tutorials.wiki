@@ -15,6 +15,7 @@ For specific user guides and documentation, refer to the libraries' wikis:
 
 The following pages describe example projects with a focus on specific tasks:
 - [[blob tracker]]
+- [[DVS viewer]]
 - [[events to frames]]
 - [[live tweaking]]
 - [[optical flow]]
