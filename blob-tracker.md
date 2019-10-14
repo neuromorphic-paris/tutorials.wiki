@@ -1,5 +1,7 @@
 __example files:__ [examples/blob_tracker](../blob/master/examples/blob_tracker)
 
+<img src="https://github.com/neuromorphic-paris/tutorials/raw/master/figures/blob_tracker.png" height="300">
+
 You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies as in the basics tutorials, or run:
 ```sh
 git clone https://github.com/neuromorphic-paris/tutorials
