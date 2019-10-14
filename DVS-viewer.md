@@ -1,5 +1,7 @@
 __example files:__ [examples/dvs_viewer](../blob/master/examples/dvs_viewer)
 
+<img src="https://github.com/neuromorphic-paris/tutorials/raw/master/figures/dvs_viewer.png" height="300">
+
 Communication with cameras is provided by dedicated libraries built upon the Sepia library. Each camera has its own extension library, such as [dvs_sepia](https://github.com/neuromorphic-paris/dvs_sepia) for the DVS. This example shows how to use the aforementioned extension. To use another camera, follow the same steps but replace the extension with the correct one.
 
 You can either create an empty directory, install Tarsier and Chameleon as in the basics tutorials and DVS Sepia as shown below, or run:
