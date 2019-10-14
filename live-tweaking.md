@@ -1,5 +1,7 @@
 __example files:__ [examples/live_tweaking](../blob/master/examples/live_tweaking)
 
+<img src="https://github.com/neuromorphic-paris/tutorials/raw/master/figures/live_tweaking.png" height="350">
+
 You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies as in the basics tutorials, or run:
 
 ```sh
