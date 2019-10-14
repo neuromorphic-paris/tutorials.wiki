@@ -1,5 +1,7 @@
 __example files:__ [examples/optical_flow](../blob/master/examples/optical_flow)
 
+<img src="https://github.com/neuromorphic-paris/tutorials/raw/master/figures/optical_flow.png" height="300">
+
 You can either create a similar directory and install the Sepia, Tarsier and Chameleon dependencies as in the basics tutorials, or run:
 ```sh
 git clone https://github.com/neuromorphic-paris/tutorials
